@@ -20,7 +20,7 @@ shots:
   - {n: 4,  sec: 6}   # close on Kwame
   - {n: 5,  sec: 8}   # Yaw enters to cheers
   - {n: 6,  sec: 6}   # Yaw smiles at Kwame
-  - {n: 7,  sec: 8}   # corridor: Yaw hands over the Seal
+  - {n: 7,  sec: 3.9} # corridor: Yaw hands over the Seal (Flow clip is 3.9 s)
   - {n: 8,  sec: 6}   # insert: the Sun Seal
   - {n: 9,  sec: 6}   # Kwame bows
   - {n: 10, sec: 8}   # Kwame guards the door
@@ -48,7 +48,7 @@ end_card:
 short:
   shots:
     - {n: 12, sec: 0.8}   # flash-forward hook
-    - {n: 7,  sec: 8}
+    - {n: 7,  sec: 3.9}
     - {n: 8,  sec: 6}
     - {n: 11, sec: 6}
     - {n: 12, sec: 6}
