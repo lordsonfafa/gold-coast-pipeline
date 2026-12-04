@@ -12,7 +12,7 @@ music:
   volume: 0.25
 clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 = mute)
 
-# Every shot, in order. sec = how long to keep from that clip.
+# Every shot, in order. sec = how long to keep from that clip; start = seconds to skip at its beginning.
 shots:
   - {n: 1,  sec: 8}   # aerial: the capital at dusk
   - {n: 2,  sec: 8}   # nobles' runes glowing
@@ -25,7 +25,7 @@ shots:
   - {n: 9,  sec: 8}   # Kwame bows (slow push-in to his face)
   - {n: 10, sec: 8}   # Kwame guards the door
   - {n: 11, sec: 6}   # shadow behind him
-  - {n: 12, sec: 6}   # the stab
+  - {n: 12, start: 3.0, sec: 5}  # the grip (Gemini clip: skip the first 3 s)
   - {n: 13, sec: 8}   # Kwame falls, Seal rolls away
   - {n: 14, sec: 8}   # Yaw picks up the Seal
   - {n: 15, sec: 6}   # Yaw walks away
@@ -47,11 +47,11 @@ end_card:
 # The YouTube Short (9:16). "slot" = position in this list, starting at 1.
 short:
   shots:
-    - {n: 12, sec: 0.8}   # flash-forward hook
+    - {n: 12, start: 5.0, sec: 0.8}   # flash-forward hook
     - {n: 7,  sec: 3.9}
     - {n: 8,  sec: 6}
     - {n: 11, sec: 6}
-    - {n: 12, sec: 6}
+    - {n: 12, start: 3.0, sec: 5}
     - {n: 13, sec: 8}
     - {n: 14, sec: 8}
     - {n: 16, sec: 8}
