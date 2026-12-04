@@ -58,6 +58,10 @@ def handle_button(cb):
 
 
 def main():
+    if not os.environ.get("TELEGRAM_CHAT_ID", "").strip():
+        # Setup isn't finished: don't consume messages, just tell the sender their chat id.
+        print_chat_ids()
+        return
     updates = telegram.get_updates()
     if not updates:
         print("No new messages.")
