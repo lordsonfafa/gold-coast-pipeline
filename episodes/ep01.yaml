@@ -22,7 +22,7 @@ shots:
   - {n: 6,  sec: 6}   # Yaw smiles at Kwame
   - {n: 7,  sec: 3.9} # corridor: Yaw hands over the Seal (Flow clip is 3.9 s)
   - {n: 8,  sec: 6}   # insert: the Sun Seal
-  - {n: 9,  sec: 6}   # Kwame bows
+  - {n: 9,  sec: 8}   # Kwame bows (slow push-in to his face)
   - {n: 10, sec: 8}   # Kwame guards the door
   - {n: 11, sec: 6}   # shadow behind him
   - {n: 12, sec: 6}   # the stab
