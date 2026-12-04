@@ -17,13 +17,14 @@ he try small changes himself. Prefer Plan Mode for anything touching more than t
 - `episodes/epNN.yaml`: one spec per episode (shots, lines, music, Short, YouTube text)
 - `config/voices.yaml`: voice cast; every `speaker:` used in an episode must exist here
 - `pipeline/assemble.py`: ffmpeg assembly (core logic)
-- `pipeline/build.py`: builds one episode; `pipeline/bot.py`: hourly Telegram check
-- `.github/workflows/studio-bot.yml`: the hourly/on-demand workflow
+- `pipeline/build.py`: builds one episode; `pipeline/bot.py`: Telegram check every 15 minutes
+- `.github/workflows/studio-bot.yml`: the scheduled/on-demand workflow
 
 ## Rules
 - Story content stays original: no plots, characters or text from existing novels or films.
 - Respect rules for the series: ancestors choose to help (never mindless undead), invented names
   only, no real sacred objects, royal families or chieftaincies, no gore.
+- The repo is PUBLIC: never print chat ids, tokens or personal data in logs; videos stay in draft releases.
 - Never commit secrets (API keys, the service-account JSON). They live in GitHub secrets.
 - YouTube uploads stay manual until the API project passes YouTube's audit.
 - Encode with `-preset veryfast` unless asked for best quality.

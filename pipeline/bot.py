@@ -1,7 +1,7 @@
-"""Checks Telegram for your commands and button taps. Runs every hour on GitHub Actions.
+"""Checks Telegram for your commands and button taps. Runs every 15 minutes on GitHub Actions.
 
 Commands you can send the bot:
-    /build 1    build episode 1 (picked up at the next hourly check)
+    /build 1    build episode 1 (picked up at the next check, within ~15 minutes)
     /help       list commands
 Buttons under a preview: Approve / Redo / Reject.
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HELP = ("Commands:\n"
         "/build N  build episode N from the clips in Drive (ep0N folder)\n"
         "/help  show this\n\n"
-        "Checks run every hour, so allow up to an hour for a reply. For an instant build, "
+        "Checks run every 15 minutes, so allow a little time for a reply. For an instant build, "
         "open GitHub > Actions > Studio bot > Run workflow and enter the episode number.")
 
 
@@ -40,7 +40,7 @@ def _episode(number):
 def handle_button(cb):
     action, number, tag = cb["data"].split("|", 2)
     if action == "a":
-        link = releases.publish(tag)
+        link = releases.mark_approved(tag, f"Episode {number} (approved)")
         telegram.answer_button(cb["id"], "Approved")
         from .build import metadata_text
         telegram.send(f"Approved. Download the full-quality videos here:\n{link}\n\n"
@@ -95,11 +95,19 @@ def main():
 
 
 def print_chat_ids():
-    """Setup helper: shows the chat id of whoever messaged the bot recently."""
+    """Setup helper: replies to whoever messaged the bot with their chat id.
+
+    The id is sent privately on Telegram, not printed, because this repo's logs are public.
+    """
+    sent = set()
     for u in telegram.get_updates():
         chat = (u.get("message") or {}).get("chat")
-        if chat:
-            print(f"chat id {chat['id']}  ({chat.get('first_name', '')} {chat.get('username', '')})")
+        if chat and chat["id"] not in sent:
+            telegram._call("sendMessage", chat_id=chat["id"],
+                           text=f"Your chat id is {chat['id']}. Save it as the TELEGRAM_CHAT_ID secret.")
+            sent.add(chat["id"])
+    print(f"Sent chat ids to {len(sent)} chat(s) on Telegram." if sent
+          else "No messages found. Send your bot a message first, then run this again.")
 
 
 if __name__ == "__main__":

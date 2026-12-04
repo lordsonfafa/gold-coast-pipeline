@@ -1,7 +1,7 @@
 """Stores finished videos as private GitHub Releases (one per build).
 
-A draft release = waiting for your approval. Approving publishes it inside the private
-repo; rejecting deletes it. Uses the `gh` command-line tool that GitHub Actions provides.
+Releases stay as drafts, which only you can see even though the repo is public.
+Approving renames the draft; rejecting deletes it. Uses the `gh` command-line tool that GitHub Actions provides.
 """
 import subprocess
 
@@ -22,8 +22,9 @@ def url(tag):
     return _gh("release", "view", tag, "--json", "url", "-q", ".url")
 
 
-def publish(tag):
-    _gh("release", "edit", tag, "--draft=false")
+def mark_approved(tag, title):
+    """Keep the release as a draft (drafts are only visible to you, even in a public repo)."""
+    _gh("release", "edit", tag, "--title", title)
     return url(tag)
 
 

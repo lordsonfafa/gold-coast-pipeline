@@ -26,7 +26,7 @@ Approve → full-quality files + title/description/tags, ready to upload
 | `pipeline/telegram.py` | Sends previews and buttons |
 | `pipeline/bot.py` | Hourly check for your commands and button taps |
 | `pipeline/build.py` | Runs a whole episode build |
-| `.github/workflows/studio-bot.yml` | Runs the bot every hour, and builds when asked |
+| `.github/workflows/studio-bot.yml` | Runs the bot every 15 minutes, and builds when asked |
 
 ## One-time setup
 
@@ -46,9 +46,9 @@ In this repo: **Settings → Secrets and variables → Actions → New repositor
 | `DRIVE_ROOT_FOLDER_ID` | the Drive folder id (step 4) |
 
 ### 3. Find your Telegram chat id
-**Actions → "Setup helper (find my Telegram chat id)" → Run workflow.** Open the run's log;
-it prints `chat id 123456789`. Save that number as `TELEGRAM_CHAT_ID`. The bot ignores
-messages from anyone else.
+**Actions → "Setup helper (find my Telegram chat id)" → Run workflow.** The bot replies to you
+on Telegram with your chat id (it isn't printed in the logs, because this repo is public).
+Save that number as `TELEGRAM_CHAT_ID`. The bot ignores messages from anyone else.
 
 ### 4. Google Drive access
 1. Go to https://console.cloud.google.com → create a project (e.g. `goldcoast`).
@@ -67,9 +67,10 @@ messages from anyone else.
 1. Generate the shots in Flow. Name them `shot01.mp4`, `shot02.mp4`, … matching the shot
    numbers in the episode kit, and upload them to the episode's folder (`ep01`, `ep02`, …).
 2. Put the music file named in the episode YAML into the `music` folder.
-3. Send `/build 1` to your bot (picked up within the hour), **or** for an instant build go to
+3. Send `/build 1` to your bot (picked up within about 15 minutes), **or** for an instant build go to
    **Actions → Studio bot → Run workflow** and type `1`.
 4. About 10 minutes later the previews arrive. Tap **Approve**, **Redo** or **Reject**.
+   Full-quality files are kept in a draft release that only you can see.
 5. After approving: download the files from the link, upload both in YouTube Studio, paste the
    title/description/tags, and set **Altered or synthetic content → Yes**.
 
@@ -89,8 +90,11 @@ python -m pipeline.build 1 --local-clips ./my_clips --local-music ./theme.mp3 --
 Offline voices are beeps of the right length, so you can check timing. Output goes to `out/ep01/`.
 
 ## Costs and limits
-- **GitHub Actions:** private repos get 2,000 free minutes a month. The hourly check uses about
-  720; each build about 10. Plenty of room for weekly episodes.
+- **GitHub Actions:** this repo is public, so Actions minutes are free and unlimited. (GitHub
+  can delay scheduled runs by a few minutes when it's busy.)
+- **Privacy:** the code and episode files are public (good for your portfolio, but they show
+  upcoming story beats). Finished videos stay in **draft** releases, which only you can see.
+  Secrets are never shown in the repo or logs.
 - **Gemini TTS:** a few cents per episode (needs billing enabled on the API key's project if the
   free tier doesn't cover it).
 - **YouTube auto-upload:** not enabled. Videos uploaded by an unaudited API project are locked
