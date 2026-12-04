@@ -6,7 +6,12 @@ import requests
 
 
 def _url(method):
-    return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError(
+            "TELEGRAM_BOT_TOKEN is empty. Add it under Settings > Secrets and variables > Actions > "
+            "'Secrets' tab > New repository secret, named exactly TELEGRAM_BOT_TOKEN.")
+    return f"https://api.telegram.org/bot{token}/{method}"
 
 
 def _call(method, files=None, **params):
