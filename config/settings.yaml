@@ -1,0 +1,13 @@
+# Global render settings.
+fps: 24
+full:            # the main episode, 16:9
+  width: 1920
+  height: 1080
+short:           # the YouTube Short, 9:16 (centre-cropped from the 16:9 clips)
+  width: 1080
+  height: 1920
+preview:         # small copy sent to Telegram (bots can only send files up to 50 MB)
+  width: 854
+  video_bitrate: 900k
+font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+end_card_color: "#D4A017"   # gold

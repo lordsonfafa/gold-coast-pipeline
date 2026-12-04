@@ -1,0 +1,19 @@
+name: Setup helper (find my Telegram chat id)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  chat-id:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: "unset"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Print chat ids of recent messages to the bot
+        run: python -m pipeline.bot --chat-ids

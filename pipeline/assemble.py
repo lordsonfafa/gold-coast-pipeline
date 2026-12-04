@@ -1,0 +1,137 @@
+"""Builds a finished video from clips, voice lines, music and an end card.
+
+The steps, in order:
+  1. Normalise every clip to the same size, frame rate and length (a "segment").
+  2. Make an end-card segment (black screen, gold text).
+  3. Join all segments into one silent-ish base video (keeps Flow's sound effects).
+  4. Place every voice line at its exact time on a voice track.
+  5. Loop the music to the right length and make it dip ("duck") under the voices.
+  6. Mix sound effects + voices + music onto the base video.
+"""
+from pathlib import Path
+
+from . import ff, voices
+
+
+def _segment(clip, sec, w, h, fps, clip_vol, out):
+    """Resize/crop a clip to w x h, force its length to `sec`, and give it a stereo track."""
+    clip_len = ff.duration(clip)
+    pad = max(0.0, sec - clip_len) + 0.1  # freeze the last frame if the clip is too short
+    vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,"
+          f"fps={fps},tpad=stop_mode=clone:stop_duration={pad:.2f},format=yuv420p")
+    cmd = ["-i", clip]
+    if ff.has_audio(clip) and clip_vol > 0:
+        af = f"[0:a]volume={clip_vol},aresample=48000,aformat=channel_layouts=stereo,apad[a]"
+        cmd += ["-filter_complex", f"[0:v]{vf}[v];{af}", "-map", "[v]", "-map", "[a]"]
+    else:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "1:a"]
+    cmd += ["-t", f"{sec}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-c:a", "aac", "-ar", "48000", "-ac", "2", out]
+    ff.run(cmd)
+    return out
+
+
+def _end_card(text, sec, w, h, fps, font, color, out):
+    txt_file = Path(out).with_suffix(".txt")
+    txt_file.write_text(text, encoding="utf-8")
+    size = int(min(min(w, h) / 14, w / (len(text) * 0.62)))
+    vf = (f"drawtext=fontfile={font}:textfile={txt_file}:fontcolor={color}:fontsize={size}:"
+          f"x=(w-text_w)/2:y=(h-text_h)/2,fade=t=in:st=0:d=0.6,fade=t=out:st={max(0, sec - 0.5)}:d=0.5")
+    ff.run(["-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:r={fps}:d={sec}",
+            "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+            "-vf", vf, "-t", f"{sec}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2", out])
+    return out
+
+
+def _voice_track(placed, total, work, offline):
+    """placed = [(start_seconds, speaker, text)]. Returns a WAV the length of the video."""
+    out = work / "voices.wav"
+    if not placed:
+        ff.run(["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={total}", out])
+        return out, []
+
+    inputs, chains, warnings = [], [], []
+    for i, (start, speaker, text) in enumerate(placed):
+        wav = voices.synthesize(speaker, text, work / f"line{i:02d}.wav", offline=offline)
+        length = ff.duration(wav)
+        nxt = placed[i + 1][0] if i + 1 < len(placed) else total
+        if start + length > nxt + 0.05:
+            warnings.append(f"Line {i + 1} ({speaker}) runs {start + length - nxt:.1f}s into the next "
+                            f"line or past the end: \"{text[:40]}...\"")
+        ms = int(start * 1000)
+        inputs += ["-i", wav]
+        chains.append(f"[{i}:a]adelay={ms}|{ms}[v{i}]")
+    mix = "".join(f"[v{i}]" for i in range(len(placed)))
+    fc = ";".join(chains) + f";{mix}amix=inputs={len(placed)}:normalize=0,apad,atrim=0:{total}[out]"
+    ff.run(inputs + ["-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "2", out])
+    return out, warnings
+
+
+def _music_track(music, volume, voice_wav, total, work):
+    """Loop the music to the video's length, fade it out, and duck it under the voices."""
+    out = work / "music.wav"
+    fade_start = max(0, total - 3)
+    fc = (f"[0:a]atrim=0:{total},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo,"
+          f"volume={volume},afade=t=out:st={fade_start}:d=3[m];"
+          f"[m][1:a]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=500[out]")
+    ff.run(["-stream_loop", "-1", "-i", music, "-i", voice_wav,
+            "-filter_complex", fc, "-map", "[out]", "-t", f"{total}", out])
+    return out
+
+
+def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_color,
+          end_card=None, music=None, music_volume=0.25, clip_audio_volume=0.5,
+          work=None, offline_voices=False):
+    """
+    shots: [{"n": shot number, "sec": seconds}] in play order
+    lines: [{"slot": position in `shots` (1-based), "at": seconds, "speaker", "text"}]
+    clip_for: function shot_number -> path of the clip file
+    Returns (output path, list of warnings).
+    """
+    work = Path(work or Path(out_path).parent / "work")
+    work.mkdir(parents=True, exist_ok=True)
+
+    segments, starts, t = [], [], 0.0
+    for i, s in enumerate(shots):
+        starts.append(t)
+        seg = work / f"seg{i:02d}.mp4"
+        _segment(clip_for(s["n"]), s["sec"], width, height, fps, clip_audio_volume, seg)
+        segments.append(seg)
+        t += s["sec"]
+    if end_card:
+        seg = work / "endcard.mp4"
+        _end_card(end_card["text"], end_card["sec"], width, height, fps, font, card_color, seg)
+        segments.append(seg)
+        t += end_card["sec"]
+    total = round(t, 3)
+
+    concat_list = work / "concat.txt"
+    concat_list.write_text("".join(f"file '{p.resolve()}'\n" for p in segments))
+    base = work / "base.mp4"
+    ff.run(["-f", "concat", "-safe", "0", "-i", concat_list, "-c", "copy", base])
+
+    placed = sorted((starts[l["slot"] - 1] + l["at"], l["speaker"], l["text"]) for l in lines)
+    voice_wav, warnings = _voice_track(placed, total, work, offline_voices)
+
+    inputs = ["-i", base, "-i", voice_wav]
+    mix = "[0:a][1:a]"
+    n = 2
+    if music:
+        inputs += ["-i", _music_track(music, music_volume, voice_wav, total, work)]
+        mix += "[2:a]"
+        n = 3
+    fc = f"{mix}amix=inputs={n}:normalize=0,alimiter=limit=0.95[a]"
+    ff.run(inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                     "-c:a", "aac", "-b:a", "192k", "-t", f"{total}", "-movflags", "+faststart", out_path])
+    return Path(out_path), warnings
+
+
+def preview(src, out, max_side=854, bitrate="900k"):
+    """Small copy for Telegram (bots can only send up to 50 MB)."""
+    vf = (f"scale='if(gt(iw,ih),{max_side},-2)':'if(gt(iw,ih),-2,{max_side})'")
+    ff.run(["-i", src, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-b:v", bitrate,
+            "-maxrate", bitrate, "-bufsize", "2M", "-c:a", "aac", "-b:a", "96k",
+            "-movflags", "+faststart", out])
+    return Path(out)

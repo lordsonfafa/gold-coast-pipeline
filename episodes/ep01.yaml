@@ -1,0 +1,74 @@
+# SANKOFA Episode 1 — The Empty One
+# Clips live in Google Drive:  <root folder>/ep01/shot01.mp4 ... shot16.mp4
+# Music lives in:              <root folder>/music/<file>
+
+id: ep01
+series: SANKOFA
+number: 1
+title: The Empty One
+
+music:
+  file: ep01_theme.mp3      # put this file in the Drive "music" folder
+  volume: 0.25
+clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 = mute)
+
+# Every shot, in order. sec = how long to keep from that clip.
+shots:
+  - {n: 1,  sec: 8}   # aerial: the capital at dusk
+  - {n: 2,  sec: 8}   # nobles' runes glowing
+  - {n: 3,  sec: 8}   # Kwame carrying water
+  - {n: 4,  sec: 6}   # close on Kwame
+  - {n: 5,  sec: 8}   # Yaw enters to cheers
+  - {n: 6,  sec: 6}   # Yaw smiles at Kwame
+  - {n: 7,  sec: 8}   # corridor: Yaw hands over the Seal
+  - {n: 8,  sec: 6}   # insert: the Sun Seal
+  - {n: 9,  sec: 6}   # Kwame bows
+  - {n: 10, sec: 8}   # Kwame guards the door
+  - {n: 11, sec: 6}   # shadow behind him
+  - {n: 12, sec: 6}   # the stab
+  - {n: 13, sec: 8}   # Kwame falls, Seal rolls away
+  - {n: 14, sec: 8}   # Yaw picks up the Seal
+  - {n: 15, sec: 6}   # Yaw walks away
+  - {n: 16, sec: 8}   # Kwame's eyes, gold glyph
+
+# Dialogue and narration. shot = which shot it starts in, at = seconds into that shot.
+lines:
+  - {speaker: narrator, shot: 1,  at: 1.0, text: "In the kingdom of Kwaeman, power lives in the blood. Those born without it are called the Empty Ones."}
+  - {speaker: narrator, shot: 4,  at: 0.5, text: "I was one of them. But I had something the nobles never did. A brother. A prince."}
+  - {speaker: yaw,      shot: 7,  at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
+  - {speaker: narrator, shot: 10, at: 1.0, text: "I thought it was the greatest honor of my life. It was the last lie he ever told me."}
+  - {speaker: yaw,      shot: 14, at: 2.0, text: "The Empty should have stayed empty."}
+  - {speaker: whisper,  shot: 16, at: 4.0, text: "Not yet."}
+
+end_card:
+  text: "SANKOFA — Episode 2: Asamando"
+  sec: 3
+
+# The YouTube Short (9:16). "slot" = position in this list, starting at 1.
+short:
+  shots:
+    - {n: 12, sec: 0.8}   # flash-forward hook
+    - {n: 7,  sec: 8}
+    - {n: 8,  sec: 6}
+    - {n: 11, sec: 6}
+    - {n: 12, sec: 6}
+    - {n: 13, sec: 8}
+    - {n: 14, sec: 8}
+    - {n: 16, sec: 8}
+  lines:
+    - {speaker: yaw,     slot: 2, at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
+    - {speaker: yaw,     slot: 7, at: 2.0, text: "The Empty should have stayed empty."}
+    - {speaker: whisper, slot: 8, at: 4.0, text: "Not yet."}
+  end_card:
+    text: "Full episode on GoldCoast Legends"
+    sec: 2
+
+youtube:
+  title: "SANKOFA Ep. 1 — The Empty One | African Dark Fantasy AI Series"
+  short_title: "He trusted his brother. Big mistake. #shorts"
+  description: |
+    In the forest kingdom of Kwaeman, power lives in the blood, and Kwame was born with none. When his sworn brother, Prince Yaw, trusts him with a sacred relic, Kwame thinks his life is finally changing. He's right, just not the way he hoped.
+
+    SANKOFA is an original dark fantasy series inspired by Akan mythology, made with AI tools. New episode every week.
+  tags: [african fantasy, ghana, akan mythology, ai animation, ai movie, dark fantasy, necromancer, revenge story, light novel, webnovel, anime style, adinkra]
+  pinned_comment: "What would you do if your brother betrayed you? Episode 2 drops next week."
