@@ -28,7 +28,7 @@ shots:
   - {n: 12, start: 3.0, sec: 5}  # the grip (Gemini clip: skip the first 3 s)
   - {n: 13, sec: 6.5} # Yaw's rune-magic strikes Kwame; he collapses (Gemini)
   - {n: 17, start: 5.6, sec: 2.4}  # Seal settles, Yaw's sandal steps in (end of earlier take)
-  - {n: 14, sec: 8}   # Yaw picks up the Seal
+  - {n: 14, sec: 10}  # Yaw picks up the Seal; face revealed ~7 s
   - {n: 15, sec: 6}   # Yaw walks away
   - {n: 16, sec: 8}   # Kwame's eyes, gold glyph
 
@@ -38,7 +38,7 @@ lines:
   - {speaker: narrator, shot: 4,  at: 0.5, text: "I was one of them. But I had something the nobles never did. A brother. A prince."}
   - {speaker: yaw,      shot: 7,  at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
   - {speaker: narrator, shot: 10, at: 1.0, text: "I thought it was the greatest honor of my life. It was the last lie he ever told me."}
-  - {speaker: yaw,      shot: 14, at: 2.0, text: "The Empty should have stayed empty."}
+  - {speaker: yaw,      shot: 14, at: 6.8, text: "The Empty should have stayed empty."}
   - {speaker: whisper,  shot: 16, at: 4.0, text: "Not yet."}
 
 end_card:
@@ -55,11 +55,11 @@ short:
     - {n: 12, start: 3.0, sec: 5}
     - {n: 13, sec: 6.5}
     - {n: 17, start: 5.6, sec: 2.4}
-    - {n: 14, sec: 8}
+    - {n: 14, sec: 10}
     - {n: 16, sec: 8}
   lines:
     - {speaker: yaw,     slot: 2, at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
-    - {speaker: yaw,     slot: 8, at: 2.0, text: "The Empty should have stayed empty."}
+    - {speaker: yaw,     slot: 8, at: 6.8, text: "The Empty should have stayed empty."}
     - {speaker: whisper, slot: 9, at: 4.0, text: "Not yet."}
   end_card:
     text: "Full episode on GoldCoast Legends"
