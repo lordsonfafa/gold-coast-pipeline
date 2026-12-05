@@ -26,7 +26,8 @@ shots:
   - {n: 10, sec: 8}   # Kwame guards the door
   - {n: 11, sec: 6}   # shadow behind him
   - {n: 12, start: 3.0, sec: 5}  # the grip (Gemini clip: skip the first 3 s)
-  - {n: 13, sec: 8}   # Kwame falls, Seal rolls away
+  - {n: 13, sec: 6.5} # Yaw's rune-magic strikes Kwame; he collapses (Gemini)
+  - {n: 17, start: 5.6, sec: 2.4}  # Seal settles, Yaw's sandal steps in (end of earlier take)
   - {n: 14, sec: 8}   # Yaw picks up the Seal
   - {n: 15, sec: 6}   # Yaw walks away
   - {n: 16, sec: 8}   # Kwame's eyes, gold glyph
@@ -52,13 +53,14 @@ short:
     - {n: 8,  sec: 6}
     - {n: 11, sec: 6}
     - {n: 12, start: 3.0, sec: 5}
-    - {n: 13, sec: 8}
+    - {n: 13, sec: 6.5}
+    - {n: 17, start: 5.6, sec: 2.4}
     - {n: 14, sec: 8}
     - {n: 16, sec: 8}
   lines:
     - {speaker: yaw,     slot: 2, at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
-    - {speaker: yaw,     slot: 7, at: 2.0, text: "The Empty should have stayed empty."}
-    - {speaker: whisper, slot: 8, at: 4.0, text: "Not yet."}
+    - {speaker: yaw,     slot: 8, at: 2.0, text: "The Empty should have stayed empty."}
+    - {speaker: whisper, slot: 9, at: 4.0, text: "Not yet."}
   end_card:
     text: "Full episode on GoldCoast Legends"
     sec: 2
