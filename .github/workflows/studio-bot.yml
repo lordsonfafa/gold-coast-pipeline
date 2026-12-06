@@ -49,6 +49,21 @@ jobs:
         if: steps.pick.outputs.episode != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
+      - name: Restore saved voice lines
+        if: steps.pick.outputs.episode != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: .voice_cache
+          key: voices-${{ github.run_id }}
+          restore-keys: voices-
+
       - name: Build episode
         if: steps.pick.outputs.episode != ''
         run: python -m pipeline.build ${{ steps.pick.outputs.episode }}
+
+      - name: Save voice lines for next time
+        if: always() && steps.pick.outputs.episode != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .voice_cache
+          key: voices-${{ github.run_id }}

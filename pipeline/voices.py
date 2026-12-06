@@ -4,7 +4,10 @@ Uses Gemini text-to-speech. In offline mode (for testing without an API key) eac
 becomes a quiet tone of roughly the right length, so timing can still be checked.
 """
 import base64
+import hashlib
 import os
+import re
+import time
 from pathlib import Path
 
 import requests
@@ -13,6 +16,9 @@ import yaml
 from . import ff
 
 ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".voice_cache"   # finished lines are reused across builds (kept by GitHub Actions cache)
+MIN_GAP = 21                    # seconds between API calls: the free tier allows 3 requests a minute
+_last_call = [0.0]
 TTS_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
@@ -30,11 +36,27 @@ def _gemini_pcm(text, voice, style, model, api_key):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
         },
     }
-    r = requests.post(TTS_URL.format(model=model), params={"key": api_key}, json=body, timeout=120)
-    if r.status_code != 200:
+    for attempt in range(8):
+        wait = _last_call[0] + MIN_GAP - time.time()   # pace requests to stay under the per-minute limit
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.time()
+        r = requests.post(TTS_URL.format(model=model), params={"key": api_key}, json=body, timeout=120)
+        if r.status_code == 200:
+            data = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+            return base64.b64decode(data)
+        if r.status_code in (429, 500, 503):
+            # Rate limited or busy: wait as long as Google asks (or 30 s), then try again.
+            m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
+            delay = int(m.group(1)) + 2 if m else 30
+            if "PerDay" in r.text or "per day" in r.text.lower():
+                raise RuntimeError("Gemini TTS daily free quota is used up. Try again tomorrow, "
+                                   "or enable billing on the API key's Google Cloud project.")
+            print(f"  voice API busy ({r.status_code}), retrying in {delay}s...")
+            time.sleep(delay)
+            continue
         raise RuntimeError(f"Gemini TTS error {r.status_code}: {r.text[:500]}")
-    data = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-    return base64.b64decode(data)
+    raise RuntimeError("Gemini TTS kept refusing after several retries (rate limit).")
 
 
 def synthesize(speaker, text, out_wav, offline=False):
@@ -58,8 +80,18 @@ def synthesize(speaker, text, out_wav, offline=False):
                 "-af", f"volume=3,{af}", "-ac", "2", out_wav])
         return out_wav
 
-    api_key = os.environ["GEMINI_API_KEY"]
-    pcm = _gemini_pcm(text, actor["voice"], actor.get("style", ""), cfg["tts_model"], api_key)
+    # Same character + same words = same audio, so reuse it instead of calling the API again.
+    key = hashlib.sha1("|".join([cfg["tts_model"], actor["voice"], actor.get("style", ""), text])
+                       .encode()).hexdigest()[:16]
+    cached = CACHE / f"{speaker}_{key}.pcm"
+    if cached.exists():
+        pcm = cached.read_bytes()
+    else:
+        api_key = os.environ["GEMINI_API_KEY"]
+        print(f"  generating voice: {speaker}: {text[:50]}")
+        pcm = _gemini_pcm(text, actor["voice"], actor.get("style", ""), cfg["tts_model"], api_key)
+        CACHE.mkdir(exist_ok=True)
+        cached.write_bytes(pcm)
     raw = out_wav.with_suffix(".pcm")
     raw.write_bytes(pcm)
     ff.run(["-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw, "-af", af, "-ac", "2", out_wav])
