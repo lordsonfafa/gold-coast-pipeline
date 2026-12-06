@@ -22,7 +22,7 @@ shots:
   - {n: 5,  start: 4.6, sec: 5.4}  # Yaw climbs the altar; fire flares behind him
   - {n: 6,  start: 3.0, sec: 7}  # push-in, Yaw finds Kwame and smiles
   - {n: 7,  sec: 3.9} # corridor: Yaw hands over the Seal (Flow clip is 3.9 s)
-  - {n: 8,  sec: 6}   # insert: the Sun Seal
+  # shot 8 (Seal insert) dropped: shots 7 and 9 already show the Seal clearly
   - {n: 9,  sec: 8}   # Kwame bows (slow push-in to his face)
   - {n: 10, sec: 8}   # Kwame guards the door
   - {n: 11, sec: 6}   # shadow behind him
@@ -51,7 +51,6 @@ short:
   shots:
     - {n: 12, start: 5.0, sec: 0.8}   # flash-forward hook
     - {n: 7,  sec: 3.9}
-    - {n: 8,  sec: 6}
     - {n: 11, sec: 6}
     - {n: 12, start: 3.0, sec: 5}
     - {n: 13, sec: 6.5}
@@ -60,8 +59,8 @@ short:
     - {n: 16, sec: 10, fade_out: 1.5}
   lines:
     - {speaker: yaw,     slot: 2, at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
-    - {speaker: yaw,     slot: 8, at: 6.8, text: "The Empty should have stayed empty."}
-    - {speaker: whisper, slot: 9, at: 7.0, text: "Not yet."}
+    - {speaker: yaw,     slot: 7, at: 6.8, text: "The Empty should have stayed empty."}
+    - {speaker: whisper, slot: 8, at: 7.0, text: "Not yet."}
   end_card:
     text: "Full episode on GoldCoast Legends"
     sec: 2
