@@ -17,7 +17,7 @@ clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 =
 shots:
   - {n: 1,  sec: 10}  # aerial: descending over the capital at night
   - {n: 2,  start: 2.0, sec: 8}  # nobles raise arms, runes glow (skip 2 s of slow start)
-  - {n: 3,  sec: 8}   # Kwame carrying water
+  - {n: 3,  start: 10.5, sec: 9.5}  # Kwame enters with the water pot (first 10 s repeat shot 2)
   - {n: 4,  sec: 6}   # close on Kwame
   - {n: 5,  sec: 8}   # Yaw enters to cheers
   - {n: 6,  sec: 6}   # Yaw smiles at Kwame
