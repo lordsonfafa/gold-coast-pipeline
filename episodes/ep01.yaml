@@ -15,7 +15,7 @@ clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 =
 # Every shot, in order. sec = how long to keep from that clip; start = seconds to skip at its beginning;
 # fade_out = seconds of fade to black at the end.
 shots:
-  - {n: 1,  sec: 8}   # aerial: the capital at dusk
+  - {n: 1,  sec: 10}  # aerial: descending over the capital at night
   - {n: 2,  sec: 8}   # nobles' runes glowing
   - {n: 3,  sec: 8}   # Kwame carrying water
   - {n: 4,  sec: 6}   # close on Kwame
