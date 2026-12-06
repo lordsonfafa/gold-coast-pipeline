@@ -18,7 +18,7 @@ shots:
   - {n: 1,  sec: 10}  # aerial: descending over the capital at night
   - {n: 2,  start: 2.0, sec: 8}  # nobles raise arms, runes glow (skip 2 s of slow start)
   - {n: 3,  start: 10.5, sec: 9.5}  # Kwame enters with the water pot (first 10 s repeat shot 2)
-  - {n: 4,  sec: 6}   # close on Kwame
+  - {n: 4,  start: 2.0, sec: 8}  # push-in to Kwame's face, longing
   - {n: 5,  sec: 8}   # Yaw enters to cheers
   - {n: 6,  sec: 6}   # Yaw smiles at Kwame
   - {n: 7,  sec: 3.9} # corridor: Yaw hands over the Seal (Flow clip is 3.9 s)
