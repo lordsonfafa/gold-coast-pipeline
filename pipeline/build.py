@@ -65,12 +65,18 @@ def build_episode(number, local_clips=None, local_music=None, offline_voices=Fal
 
     # 2. Get the music
     music = None
+    early_warnings = []
     if ep.get("music"):
         if local_music:
             music = local_music
         elif not local_clips:
             from . import drive
-            music = drive.download_music(ep["music"]["file"], out)
+            try:
+                music = drive.download_music(ep["music"]["file"], out)
+            except FileNotFoundError:
+                # Don't fail the whole build: make it without music and say so.
+                early_warnings.append(f"No music: '{ep['music']['file']}' isn't in the Drive 'music' "
+                                      "folder yet, so this build has voices and sound effects only.")
 
     common = dict(fps=cfg["fps"], font=cfg["font"], card_color=cfg["end_card_color"],
                   music=music, music_volume=ep.get("music", {}).get("volume", 0.25),
@@ -96,7 +102,7 @@ def build_episode(number, local_clips=None, local_music=None, offline_voices=Fal
     short_pv = assemble.preview(short, out / "preview_short.mp4", pv["width"], pv["video_bitrate"])
     (out / "metadata.txt").write_text(metadata_text(ep), encoding="utf-8")
 
-    warnings = warn_full + [f"(Short) {w}" for w in warn_short]
+    warnings = early_warnings + warn_full + [f"(Short) {w}" for w in warn_short]
     print(f"Built {full} and {short}")
     for w in warnings:
         print("WARNING:", w)
