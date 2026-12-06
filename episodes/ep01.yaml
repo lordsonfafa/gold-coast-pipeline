@@ -20,7 +20,7 @@ shots:
   - {n: 3,  start: 10.5, sec: 9.5}  # Kwame enters with the water pot (first 10 s repeat shot 2)
   - {n: 4,  start: 2.0, sec: 8}  # push-in to Kwame's face, longing
   - {n: 5,  start: 4.6, sec: 5.4}  # Yaw climbs the altar; fire flares behind him
-  - {n: 6,  sec: 6}   # Yaw smiles at Kwame
+  - {n: 6,  start: 3.0, sec: 7}  # push-in, Yaw finds Kwame and smiles
   - {n: 7,  sec: 3.9} # corridor: Yaw hands over the Seal (Flow clip is 3.9 s)
   - {n: 8,  sec: 6}   # insert: the Sun Seal
   - {n: 9,  sec: 8}   # Kwame bows (slow push-in to his face)
