@@ -8,7 +8,7 @@ number: 1
 title: The Empty One
 
 music:
-  file: ep01_theme.mp3      # put this file in the Drive "music" folder
+  file: sankofa_theme.mp3   # the series theme, shared by every episode (Drive "music" folder)
   volume: 0.25
 clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 = mute)
 

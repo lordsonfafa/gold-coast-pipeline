@@ -13,7 +13,7 @@ description: Turn a SANKOFA episode kit (pasted text or the series doc) into epi
    - `lines`: every narration/dialogue line, with `speaker`, the `shot` it starts in and `at`
      (seconds into that shot). Leave ~0.5 s before a line and don't let lines overlap; a spoken
      line takes roughly 0.4 s per word.
-   - `music.file`: `epNN_theme.mp3` unless the user names another file
+   - `music.file`: `sankofa_theme.mp3` (the series theme) unless the user names another file
    - `end_card`, `short` (shots, lines using `slot`, end card) and `youtube` from the kit
 3. Every `speaker` must exist in `config/voices.yaml`. For a new character, add them there with
    a voice and style, and tell the user which voice you chose and why.

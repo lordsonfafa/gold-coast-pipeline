@@ -66,7 +66,7 @@ Save that number as `TELEGRAM_CHAT_ID`. The bot ignores messages from anyone els
 
 1. Generate the shots in Flow. Name them `shot01.mp4`, `shot02.mp4`, … matching the shot
    numbers in the episode kit, and upload them to the episode's folder (`ep01`, `ep02`, …).
-2. Put the music file named in the episode YAML into the `music` folder.
+2. Make sure the series theme `sankofa_theme.mp3` is in the `music` folder (uploaded once, used by every episode).
 3. Send `/build 1` to your bot (picked up within about 15 minutes), **or** for an instant build go to
    **Actions → Studio bot → Run workflow** and type `1`.
 4. About 10 minutes later the previews arrive. Tap **Approve**, **Redo** or **Reject**.
