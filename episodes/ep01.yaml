@@ -48,6 +48,7 @@ end_card:
 
 # The YouTube Short (9:16). "slot" = position in this list, starting at 1.
 short:
+  music_start: 78   # start the theme at its intense part (1:18) so the Short hits hard
   shots:
     - {n: 12, start: 5.0, sec: 0.8}   # flash-forward hook
     - {n: 7,  sec: 3.9}

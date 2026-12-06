@@ -94,7 +94,8 @@ def build_episode(number, local_clips=None, local_music=None, offline_voices=Fal
     short, warn_short = assemble.build(
         ep["short"]["shots"], ep["short"]["lines"], clips.__getitem__, out / f"{ep['id']}_short.mp4",
         width=cfg["short"]["width"], height=cfg["short"]["height"],
-        end_card=ep["short"].get("end_card"), work=out / "work_short", **common)
+        end_card=ep["short"].get("end_card"), work=out / "work_short",
+        music_start=ep["short"].get("music_start", 0.0), **common)
 
     # 5. Small previews for Telegram
     pv = cfg["preview"]

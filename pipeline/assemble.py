@@ -72,20 +72,21 @@ def _voice_track(placed, total, work, offline):
     return out, warnings
 
 
-def _music_track(music, volume, voice_wav, total, work):
-    """Loop the music to the video's length, fade it out, and duck it under the voices."""
+def _music_track(music, volume, voice_wav, total, work, start=0.0):
+    """Loop the music to the video's length (starting `start` seconds into the track),
+    fade it out, and duck it under the voices."""
     out = work / "music.wav"
     fade_start = max(0, total - 3)
     fc = (f"[0:a]atrim=0:{total},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo,"
           f"volume={volume},afade=t=out:st={fade_start}:d=3[m];"
           f"[m][1:a]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=500[out]")
-    ff.run(["-stream_loop", "-1", "-i", music, "-i", voice_wav,
+    ff.run(["-stream_loop", "-1"] + (["-ss", f"{start}"] if start else []) + ["-i", music, "-i", voice_wav,
             "-filter_complex", fc, "-map", "[out]", "-t", f"{total}", out])
     return out
 
 
 def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_color,
-          end_card=None, music=None, music_volume=0.25, clip_audio_volume=0.5,
+          end_card=None, music=None, music_volume=0.25, music_start=0.0, clip_audio_volume=0.5,
           work=None, offline_voices=False):
     """
     shots: [{"n": shot number, "sec": seconds, "start": optional seconds to skip,
@@ -124,7 +125,7 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
     mix = "[0:a][1:a]"
     n = 2
     if music:
-        inputs += ["-i", _music_track(music, music_volume, voice_wav, total, work)]
+        inputs += ["-i", _music_track(music, music_volume, voice_wav, total, work, music_start)]
         mix += "[2:a]"
         n = 3
     fc = f"{mix}amix=inputs={n}:normalize=0,alimiter=limit=0.95[a]"
