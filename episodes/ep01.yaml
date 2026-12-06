@@ -12,7 +12,8 @@ music:
   volume: 0.25
 clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 = mute)
 
-# Every shot, in order. sec = how long to keep from that clip; start = seconds to skip at its beginning.
+# Every shot, in order. sec = how long to keep from that clip; start = seconds to skip at its beginning;
+# fade_out = seconds of fade to black at the end.
 shots:
   - {n: 1,  sec: 8}   # aerial: the capital at dusk
   - {n: 2,  sec: 8}   # nobles' runes glowing
@@ -30,7 +31,7 @@ shots:
   - {n: 17, start: 5.6, sec: 2.4}  # Seal settles, Yaw's sandal steps in (end of earlier take)
   - {n: 14, sec: 10}  # Yaw picks up the Seal; face revealed ~7 s
   - {n: 15, sec: 7}   # Yaw walks away (cut before a stray figure appears at ~7.5 s)
-  - {n: 16, sec: 8}   # Kwame's eyes, gold glyph
+  - {n: 16, sec: 10, fade_out: 1.5}  # Kwame's eyes close; Sankofa glyph appears ~6.3 s; fade to black
 
 # Dialogue and narration. shot = which shot it starts in, at = seconds into that shot.
 lines:
@@ -39,7 +40,7 @@ lines:
   - {speaker: yaw,      shot: 7,  at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
   - {speaker: narrator, shot: 10, at: 1.0, text: "I thought it was the greatest honor of my life. It was the last lie he ever told me."}
   - {speaker: yaw,      shot: 14, at: 6.8, text: "The Empty should have stayed empty."}
-  - {speaker: whisper,  shot: 16, at: 4.0, text: "Not yet."}
+  - {speaker: whisper,  shot: 16, at: 7.0, text: "Not yet."}
 
 end_card:
   text: "SANKOFA — Episode 2: Asamando"
@@ -56,11 +57,11 @@ short:
     - {n: 13, sec: 6.5}
     - {n: 17, start: 5.6, sec: 2.4}
     - {n: 14, sec: 10}
-    - {n: 16, sec: 8}
+    - {n: 16, sec: 10, fade_out: 1.5}
   lines:
     - {speaker: yaw,     slot: 2, at: 1.0, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
     - {speaker: yaw,     slot: 8, at: 6.8, text: "The Empty should have stayed empty."}
-    - {speaker: whisper, slot: 9, at: 4.0, text: "Not yet."}
+    - {speaker: whisper, slot: 9, at: 7.0, text: "Not yet."}
   end_card:
     text: "Full episode on GoldCoast Legends"
     sec: 2
