@@ -25,7 +25,7 @@ shots:
   # shot 8 (Seal insert) dropped: shots 7 and 9 already show the Seal clearly
   - {n: 9,  sec: 8}   # Kwame bows (slow push-in to his face)
   - {n: 10, sec: 8}   # Kwame guards the door
-  - {n: 11, sec: 6}   # shadow behind him
+  - {n: 11, start: 2.0, sec: 8}  # a rune-marked figure walks up behind him
   - {n: 12, start: 3.0, sec: 5}  # the grip (Gemini clip: skip the first 3 s)
   - {n: 13, sec: 6.5} # Yaw's rune-magic strikes Kwame; he collapses (Gemini)
   - {n: 17, start: 5.6, sec: 2.4}  # Seal settles, Yaw's sandal steps in (end of earlier take)
