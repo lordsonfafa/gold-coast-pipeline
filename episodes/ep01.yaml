@@ -16,7 +16,7 @@ clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 =
 # fade_out = seconds of fade to black at the end.
 shots:
   - {n: 1,  sec: 10}  # aerial: descending over the capital at night
-  - {n: 2,  sec: 8}   # nobles' runes glowing
+  - {n: 2,  start: 2.0, sec: 8}  # nobles raise arms, runes glow (skip 2 s of slow start)
   - {n: 3,  sec: 8}   # Kwame carrying water
   - {n: 4,  sec: 6}   # close on Kwame
   - {n: 5,  sec: 8}   # Yaw enters to cheers
