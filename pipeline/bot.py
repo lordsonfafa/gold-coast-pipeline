@@ -52,7 +52,10 @@ def handle_button(cb):
                       f"or edit episodes/ep{int(number):02d}.yaml, then send /build {number}.\n"
                       f"(This draft stays until you approve or reject it.)")
     elif action == "x":
-        releases.delete(tag)
+        try:
+            releases.delete(tag)
+        except RuntimeError:
+            pass  # already deleted
         telegram.answer_button(cb["id"], "Rejected")
         telegram.send(f"Rejected and deleted build {tag}.")
 

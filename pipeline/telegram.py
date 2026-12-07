@@ -54,4 +54,9 @@ def confirm_updates(last_update_id):
 
 
 def answer_button(callback_id, text=""):
-    _call("answerCallbackQuery", callback_query_id=callback_id, text=text)
+    """Stop the button's loading spinner. Telegram rejects this if the tap is old (the bot only
+    checks every so often), which is harmless, so ignore that error."""
+    try:
+        _call("answerCallbackQuery", callback_query_id=callback_id, text=text)
+    except RuntimeError:
+        pass
