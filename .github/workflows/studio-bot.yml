@@ -61,6 +61,10 @@ jobs:
         if: steps.pick.outputs.episode != ''
         run: python -m pipeline.build ${{ steps.pick.outputs.episode }}
 
+      - name: Wait for your Approve / Reject tap (up to 20 minutes)
+        if: success() && steps.pick.outputs.episode != ''
+        run: python -m pipeline.bot --wait-for-taps
+
       - name: Save voice lines for next time
         if: always() && steps.pick.outputs.episode != ''
         uses: actions/cache/save@v4

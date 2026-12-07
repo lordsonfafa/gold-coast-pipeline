@@ -101,6 +101,28 @@ def main():
         _set_output("build", build)
 
 
+def wait_for_taps(minutes=20, every=10):
+    """Right after a build, keep checking Telegram for a while so taps on Approve / Redo / Reject
+    are handled within seconds instead of at the next scheduled check."""
+    import time
+    deadline = time.time() + minutes * 60
+    mine = str(telegram.chat_id())
+    while time.time() < deadline:
+        updates = telegram.get_updates()
+        if updates:
+            telegram.confirm_updates(updates[-1]["update_id"])
+            for u in updates:
+                cb = u.get("callback_query")
+                if cb and str(cb["message"]["chat"]["id"]) == mine:
+                    try:
+                        handle_button(cb)
+                    except Exception as e:
+                        telegram.send(f"Couldn't do that: {e}"[:3500])
+                    if cb["data"].startswith(("a|", "x|")):
+                        return  # decision made, stop waiting
+        time.sleep(every)
+
+
 def print_chat_ids():
     """Setup helper: replies to whoever messaged the bot with their chat id.
 
@@ -118,4 +140,9 @@ def print_chat_ids():
 
 
 if __name__ == "__main__":
-    print_chat_ids() if "--chat-ids" in sys.argv else main()
+    if "--chat-ids" in sys.argv:
+        print_chat_ids()
+    elif "--wait-for-taps" in sys.argv:
+        wait_for_taps()
+    else:
+        main()

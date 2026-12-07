@@ -117,7 +117,9 @@ def build_episode(number, local_clips=None, local_music=None, offline_voices=Fal
         telegram.send_video(short_pv, "Short preview")
         note = ("\n\nTiming warnings:\n- " + "\n- ".join(warnings)) if warnings else ""
         telegram.send(
-            f"Episode {ep['number']} is ready for review.\nFull-quality files: {link}{note}",
+            f"Episode {ep['number']} is ready for review.\nFull-quality files: {link}{note}\n\n"
+            "Tap a button within 20 minutes for an instant reply (later taps are handled at the "
+            "next check, or run the Studio bot workflow with the episode box empty).",
             buttons=[[{"text": "Approve", "callback_data": f"a|{ep['number']}|{tag}"},
                       {"text": "Redo", "callback_data": f"r|{ep['number']}|{tag}"},
                       {"text": "Reject", "callback_data": f"x|{ep['number']}|{tag}"}]])
