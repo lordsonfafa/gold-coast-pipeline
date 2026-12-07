@@ -39,11 +39,26 @@ def _segment(clip, sec, w, h, fps, clip_vol, out, start=0.0, fade_out=0.0):
 
 
 def _end_card(text, sec, w, h, fps, font, color, out):
-    txt_file = Path(out).with_suffix(".txt")
-    txt_file.write_text(text, encoding="utf-8")
-    size = int(min(min(w, h) / 14, w / (len(text) * 0.62)))
-    vf = (f"drawtext=fontfile={font}:textfile={txt_file}:fontcolor={color}:fontsize={size}:"
-          f"x=(w-text_w)/2:y=(h-text_h)/2,fade=t=in:st=0:d=0.6,fade=t=out:st={max(0, sec - 0.5)}:d=0.5")
+    # Keep the text inside the middle 80% of the frame, so TikTok's and YouTube's
+    # side buttons never cover it. On a narrow (vertical) frame, long text wraps
+    # onto two or more centred lines instead of shrinking to a tiny font.
+    size = int(min(w, h) / 14)
+    max_chars = max(8, int(w * 0.8 / (size * 0.62)))
+    if "\n" in text:          # the episode file chose the line breaks itself
+        rows = [r.strip() for r in text.split("\n") if r.strip()]
+    else:
+        rows = _wrap(text, max_chars) if len(text) > max_chars else [text]
+    size = int(min(size, w * 0.8 / (max(len(r) for r in rows) * 0.62)))
+    gap = int(size * 0.4)
+    block = len(rows) * size + (len(rows) - 1) * gap
+    draws = []
+    for i, row in enumerate(rows):
+        txt_file = Path(out).with_name(f"{Path(out).stem}_row{i}.txt")
+        txt_file.write_text(row, encoding="utf-8")
+        y = f"(h-{block})/2+{i * (size + gap)}"
+        draws.append(f"drawtext=fontfile={font}:textfile={txt_file}:fontcolor={color}:"
+                     f"fontsize={size}:x=(w-text_w)/2:y={y}")
+    vf = ",".join(draws) + f",fade=t=in:st=0:d=0.6,fade=t=out:st={max(0, sec - 0.5)}:d=0.5"
     ff.run(["-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:r={fps}:d={sec}",
             "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
             "-vf", vf, "-t", f"{sec}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",

@@ -66,7 +66,7 @@ short:
     - {speaker: yaw,      slot: 7, at: 6.8, text: "The Empty should have stayed empty."}
     - {speaker: whisper,  slot: 8, at: 7.0, text: "Not yet."}
   end_card:
-    text: "Full episode on YouTube: @GoldCoastLegends"
+    text: "Full episode on YouTube\n@GoldCoastLegends"
     sec: 2.5
 
 youtube:
