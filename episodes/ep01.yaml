@@ -66,8 +66,8 @@ short:
     - {speaker: yaw,      slot: 7, at: 6.8, text: "The Empty should have stayed empty."}
     - {speaker: whisper,  slot: 8, at: 7.0, text: "Not yet."}
   end_card:
-    text: "Full episode on GoldCoast Legends"
-    sec: 2
+    text: "Full episode on YouTube: @GoldCoastLegends"
+    sec: 2.5
 
 youtube:
   title: "SANKOFA Ep. 1 — The Empty One | African Dark Fantasy AI Series"

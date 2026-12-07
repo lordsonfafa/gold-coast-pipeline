@@ -14,7 +14,8 @@ description: Turn a SANKOFA episode kit (pasted text or the series doc) into epi
      (seconds into that shot). Leave ~0.5 s before a line and don't let lines overlap; a spoken
      line takes roughly 0.4 s per word.
    - `music.file`: `sankofa_theme.mp3` (the series theme) unless the user names another file
-   - `end_card`, `short` (shots, lines using `slot`, end card) and `youtube` from the kit
+   - `end_card`, `short` (shots, lines using `slot`, end card) and `youtube` from the kit.
+     The Short is also posted on TikTok: its end card must say "Full episode on YouTube: @GoldCoastLegends".
 3. Every `speaker` must exist in `config/voices.yaml`. For a new character, add them there with
    a voice and style, and tell the user which voice you chose and why.
 4. Check timing: for each line, estimate its length and confirm it ends before the next line.
