@@ -5,12 +5,15 @@
 # style:  spoken instructions sent with every line (tone, pace, accent).
 # filter: optional ffmpeg audio filter applied after generation (e.g. echo for spirits).
 # volume: loudness multiplier for this character.
+# caption_name / caption_color: how the character's lines appear in the on-screen captions
+#   (no caption_name = narration, shown without a name).
 
 tts_model: gemini-2.5-flash-preview-tts   # change here if Google renames the model
 
 cast:
   narrator:
     voice: Algenib
+    caption_color: "white"
     style: "Say in a deep, calm, slightly rough voice with a Ghanaian accent, slowly, like someone remembering a painful past"
     volume: 1.0
 
@@ -18,25 +21,35 @@ cast:
     voice: Iapetus
     style: "Say quietly and earnestly, a young Ghanaian man, slightly unsure of himself"
     volume: 1.0
+    caption_name: "Kwame"
+    caption_color: "#F2C9A0"
 
   yaw:
     voice: Sadaltager
     style: "Say smoothly and charmingly, a confident young Ghanaian prince; cold and controlled when threatening"
     volume: 1.0
+    caption_name: "Yaw"
+    caption_color: "#E8B923"
 
   boakye:
     voice: Gacrux
     style: "Say very slowly in a deep, ancient, commanding voice, an elderly Ghanaian war general"
     filter: "aecho=0.8:0.6:120|240:0.35|0.2,lowpass=f=6000"
     volume: 1.1
+    caption_name: "General Boakye"
+    caption_color: "#C9D6DF"
 
   abena:
     voice: Leda
     style: "Say quickly and brightly but guarded, a young Ghanaian woman"
     volume: 1.0
+    caption_name: "Abena"
+    caption_color: "#B9D9F2"
 
   whisper:
     voice: Enceladus
     style: "Whisper softly, from far away, like a voice from the land of the dead"
     filter: "aecho=0.8:0.7:300:0.4,highpass=f=200"
     volume: 0.9
+    caption_name: "???"
+    caption_color: "#CFE8FF"

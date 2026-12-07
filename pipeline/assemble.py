@@ -17,6 +17,9 @@ def _segment(clip, sec, w, h, fps, clip_vol, out, start=0.0, fade_out=0.0):
     """Resize/crop a clip to w x h, skip its first `start` seconds, force its length to `sec`,
     and give it a stereo track."""
     clip_len = ff.duration(clip) - start
+    if clip_len <= 0.1:
+        raise ValueError(f"{Path(clip).name}: 'start: {start}' is past the end of the clip "
+                         f"({ff.duration(clip):.1f} s long). Check the episode file or the uploaded clip.")
     pad = max(0.0, sec - clip_len) + 0.1  # freeze the last frame if the clip is too short
     vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,"
           f"fps={fps},tpad=stop_mode=clone:stop_duration={pad:.2f},format=yuv420p")
@@ -49,16 +52,19 @@ def _end_card(text, sec, w, h, fps, font, color, out):
 
 
 def _voice_track(placed, total, work, offline):
-    """placed = [(start_seconds, speaker, text)]. Returns a WAV the length of the video."""
+    """placed = [(start_seconds, speaker, text)].
+    Returns (WAV the length of the video, warnings, timings) where timings =
+    [(start, end, speaker, text)] for the captions."""
     out = work / "voices.wav"
     if not placed:
         ff.run(["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={total}", out])
-        return out, []
+        return out, [], []
 
-    inputs, chains, warnings = [], [], []
+    inputs, chains, warnings, timings = [], [], [], []
     for i, (start, speaker, text) in enumerate(placed):
         wav = voices.synthesize(speaker, text, work / f"line{i:02d}.wav", offline=offline)
         length = ff.duration(wav)
+        timings.append((start, min(start + length, total), speaker, text))
         nxt = placed[i + 1][0] if i + 1 < len(placed) else total
         if start + length > nxt + 0.05:
             warnings.append(f"Line {i + 1} ({speaker}) runs {start + length - nxt:.1f}s into the next "
@@ -69,7 +75,47 @@ def _voice_track(placed, total, work, offline):
     mix = "".join(f"[v{i}]" for i in range(len(placed)))
     fc = ";".join(chains) + f";{mix}amix=inputs={len(placed)}:normalize=0,apad,atrim=0:{total}[out]"
     ff.run(inputs + ["-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "2", out])
-    return out, warnings
+    return out, warnings, timings
+
+
+def _wrap(text, max_chars):
+    """Split a caption into lines of at most max_chars, breaking between words."""
+    lines, cur = [], ""
+    for word in text.split():
+        if cur and len(cur) + 1 + len(word) > max_chars:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = f"{cur} {word}".strip()
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _caption_filter(timings, w, h, font, cast, work):
+    """Burned-in subtitles. Dialogue lines start with the speaker's name in their colour,
+    so viewers always know who is talking (and can follow with the sound off)."""
+    vertical = h > w
+    size = int(w / 20) if vertical else int(h / 24)
+    max_chars = 24 if vertical else 58
+    bottom = h * (0.70 if vertical else 0.90)   # Shorts: stay above the like/comment buttons
+    gap = int(size * 1.35)
+    parts = []
+    for i, (start, end, speaker, text) in enumerate(timings):
+        actor = cast.get(speaker, {})
+        name = actor.get("caption_name")
+        colour = str(actor.get("caption_color", "white")).replace("#", "0x")  # ffmpeg wants 0xRRGGBB
+        shown = f"{name}: {text}" if name else text
+        rows = _wrap(shown, max_chars)
+        for j, row in enumerate(rows):
+            f = work / f"cap{i:02d}_{j}.txt"
+            f.write_text(row, encoding="utf-8")
+            y = bottom - (len(rows) - 1 - j) * gap
+            parts.append(
+                f"drawtext=fontfile={font}:textfile={f}:fontsize={size}:fontcolor={colour}:"
+                f"borderw=3:bordercolor=black@0.85:shadowx=2:shadowy=2:"
+                f"x=(w-text_w)/2:y={y:.0f}-text_h:enable='between(t,{start:.2f},{end + 0.3:.2f})'")
+    return ",".join(parts)
 
 
 def _music_track(music, volume, voice_wav, total, work, start=0.0):
@@ -87,7 +133,7 @@ def _music_track(music, volume, voice_wav, total, work, start=0.0):
 
 def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_color,
           end_card=None, music=None, music_volume=0.25, music_start=0.0, clip_audio_volume=0.5,
-          work=None, offline_voices=False):
+          work=None, offline_voices=False, captions=True):
     """
     shots: [{"n": shot number, "sec": seconds, "start": optional seconds to skip,
              "fade_out": optional seconds of fade to black at the end}] in play order
@@ -119,7 +165,7 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
     ff.run(["-f", "concat", "-safe", "0", "-i", concat_list, "-c", "copy", base])
 
     placed = sorted((starts[l["slot"] - 1] + l["at"], l["speaker"], l["text"]) for l in lines)
-    voice_wav, warnings = _voice_track(placed, total, work, offline_voices)
+    voice_wav, warnings, timings = _voice_track(placed, total, work, offline_voices)
 
     inputs = ["-i", base, "-i", voice_wav]
     mix = "[0:a][1:a]"
@@ -129,7 +175,12 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
         mix += "[2:a]"
         n = 3
     fc = f"{mix}amix=inputs={n}:normalize=0,alimiter=limit=0.95[a]"
-    ff.run(inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+    video = ["-map", "0:v", "-c:v", "copy"]
+    if captions and timings:
+        vf = _caption_filter(timings, width, height, font, voices.load_cast()["cast"], work)
+        fc += f";[0:v]{vf}[v]"
+        video = ["-map", "[v]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]
+    ff.run(inputs + ["-filter_complex", fc] + video + ["-map", "[a]",
                      "-c:a", "aac", "-b:a", "192k", "-t", f"{total}", "-movflags", "+faststart", out_path])
     return Path(out_path), warnings
 
