@@ -38,11 +38,9 @@ lines:
   - {speaker: narrator, shot: 1,  at: 1.0, text: "In the kingdom of Kwaeman, power lives in the blood. Those born without it are called the Empty Ones."}
   - {speaker: narrator, shot: 3,  at: 2.0, text: "My name is Kwame. I was one of them. A servant with no power at all."}
   - {speaker: narrator, shot: 4,  at: 1.5, text: "But I had one thing no noble had. A brother."}
-  - {speaker: narrator, shot: 5,  at: 0.3, text: "Prince Yaw. Heir to the Sun Throne, and my sworn brother since we were boys."}
-  - {speaker: narrator, shot: 6,  at: 1.8, text: "That night, he trusted me with the kingdom's most sacred relic. The Sun Seal."}
+  - {speaker: narrator, shot: 5,  at: 0.3, text: "Prince Yaw. Heir to the Sun Throne, and my sworn brother since we were boys. That night, he trusted me with the kingdom's most sacred relic. The Sun Seal."}
   - {speaker: yaw,      shot: 7,  at: 0.8, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
-  - {speaker: narrator, shot: 9,  at: 2.8, text: "The Seal had been silent for three hundred years. But in my hands, it woke."}
-  - {speaker: narrator, shot: 10, at: 1.5, text: "I thought it was a blessing. I never understood what it meant to him. The Seal had chosen an Empty One over a prince."}
+  - {speaker: narrator, shot: 9,  at: 2.8, text: "The Seal had been silent for three hundred years. But in my hands, it woke. I thought it was a blessing. I never understood what it meant to him. The Seal had chosen an Empty One over a prince."}
   - {speaker: yaw,      shot: 14, at: 6.8, text: "The Empty should have stayed empty."}
   - {speaker: whisper,  shot: 16, at: 7.0, text: "Not yet."}
 
