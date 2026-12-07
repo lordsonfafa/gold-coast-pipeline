@@ -67,6 +67,8 @@ def synthesize(speaker, text, out_wav, offline=False):
     actor = cfg["cast"][speaker]
 
     filters = []
+    if actor.get("tempo"):
+        filters.append(f"atempo={actor['tempo']}")   # speed up/slow down without changing pitch
     if actor.get("filter"):
         filters.append(actor["filter"])
     filters.append(f"volume={actor.get('volume', 1.0)}")

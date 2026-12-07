@@ -61,14 +61,23 @@ def _voice_track(placed, total, work, offline):
         return out, [], []
 
     inputs, chains, warnings, timings = [], [], [], []
+    prev_end = 0.0
     for i, (start, speaker, text) in enumerate(placed):
         wav = voices.synthesize(speaker, text, work / f"line{i:02d}.wav", offline=offline)
         length = ff.duration(wav)
+        # Never let two lines talk over each other: if the previous line is still playing,
+        # start this one 0.3 s after it ends.
+        if start < prev_end + 0.3:
+            shift = prev_end + 0.3 - start
+            if shift > 2.0:
+                warnings.append(f"Line {i + 1} ({speaker}) was pushed {shift:.1f}s later so it doesn't "
+                                f"overlap the previous line: \"{text[:40]}...\"")
+            start = prev_end + 0.3
+        if start + length > total:
+            warnings.append(f"Line {i + 1} ({speaker}) runs {start + length - total:.1f}s past the end "
+                            f"of the video: \"{text[:40]}...\"")
+        prev_end = start + length
         timings.append((start, min(start + length, total), speaker, text))
-        nxt = placed[i + 1][0] if i + 1 < len(placed) else total
-        if start + length > nxt + 0.05:
-            warnings.append(f"Line {i + 1} ({speaker}) runs {start + length - nxt:.1f}s into the next "
-                            f"line or past the end: \"{text[:40]}...\"")
         ms = int(start * 1000)
         inputs += ["-i", wav]
         chains.append(f"[{i}:a]adelay={ms}|{ms}[v{i}]")

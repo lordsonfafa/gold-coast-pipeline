@@ -5,6 +5,7 @@
 # style:  spoken instructions sent with every line (tone, pace, accent).
 # filter: optional ffmpeg audio filter applied after generation (e.g. echo for spirits).
 # volume: loudness multiplier for this character.
+# tempo: speaking speed (1.0 = as generated, 1.1 = 10% faster, pitch unchanged).
 # caption_name / caption_color: how the character's lines appear in the on-screen captions
 #   (no caption_name = narration, shown without a name).
 
@@ -13,6 +14,7 @@ tts_model: gemini-2.5-flash-preview-tts   # change here if Google renames the mo
 cast:
   narrator:
     voice: Algenib
+    tempo: 1.12
     caption_color: "white"
     style: "Say in a deep, calm, slightly rough voice with a Ghanaian accent, slowly, like someone remembering a painful past"
     volume: 1.0
