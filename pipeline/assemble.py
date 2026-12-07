@@ -105,17 +105,50 @@ def _caption_filter(timings, w, h, font, cast, work):
         actor = cast.get(speaker, {})
         name = actor.get("caption_name")
         colour = str(actor.get("caption_color", "white")).replace("#", "0x")  # ffmpeg wants 0xRRGGBB
-        shown = f"{name}: {text}" if name else text
-        rows = _wrap(shown, max_chars)
-        for j, row in enumerate(rows):
-            f = work / f"cap{i:02d}_{j}.txt"
-            f.write_text(row, encoding="utf-8")
-            y = bottom - (len(rows) - 1 - j) * gap
-            parts.append(
-                f"drawtext=fontfile={font}:textfile={f}:fontsize={size}:fontcolor={colour}:"
-                f"borderw=3:bordercolor=black@0.85:shadowx=2:shadowy=2:"
-                f"x=(w-text_w)/2:y={y:.0f}-text_h:enable='between(t,{start:.2f},{end + 0.3:.2f})'")
+        # Long lines are shown a chunk (at most 2 rows) at a time, each for its share of the
+        # spoken time, so the screen never fills with text.
+        chunks = _caption_chunks(text, max_chars * 2)
+        total_chars = sum(len(c) for c in chunks)
+        t0 = start
+        for k, chunk in enumerate(chunks):
+            t1 = t0 + (end - start) * len(chunk) / total_chars
+            shown = f"{name}: {chunk}" if name and k == 0 else chunk
+            rows = _wrap(shown, max_chars)
+            last = k == len(chunks) - 1
+            for j, row in enumerate(rows):
+                f = work / f"cap{i:02d}_{k}_{j}.txt"
+                f.write_text(row, encoding="utf-8")
+                y = bottom - (len(rows) - 1 - j) * gap
+                parts.append(
+                    f"drawtext=fontfile={font}:textfile={f}:fontsize={size}:fontcolor={colour}:"
+                    f"borderw=3:bordercolor=black@0.85:shadowx=2:shadowy=2:"
+                    f"x=(w-text_w)/2:y={y:.0f}-text_h:"
+                    f"enable='between(t,{t0:.2f},{t1 + (0.3 if last else 0):.2f})'")
+            t0 = t1
     return ",".join(parts)
+
+
+def _caption_chunks(text, limit):
+    """Split text into sentence-based chunks no longer than `limit` characters."""
+    import re
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    chunks, cur = [], ""
+    for s in sentences:
+        if cur and len(cur) + 1 + len(s) > limit:
+            chunks.append(cur)
+            cur = s
+        else:
+            cur = f"{cur} {s}".strip()
+    if cur:
+        chunks.append(cur)
+    out = []
+    for c in chunks:          # a single very long sentence: split by words
+        while len(c) > limit:
+            cut = c.rfind(" ", 0, limit)
+            out.append(c[:cut])
+            c = c[cut + 1:]
+        out.append(c)
+    return out
 
 
 def _music_track(music, volume, voice_wav, total, work, start=0.0):

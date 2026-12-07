@@ -62,7 +62,7 @@ short:
     - {n: 16, sec: 10, fade_out: 1.5}
   lines:
     - {speaker: yaw,      slot: 2, at: 0.8, text: "Guard the Sun Seal for me, Kwame. Only you. I trust no one else."}
-    - {speaker: narrator, slot: 3, at: 0.5, text: "The Seal had chosen me, an Empty One, over a prince. My brother could never forgive that."}
+    - {speaker: narrator, slot: 3, at: 2.3, text: "The Seal had chosen me, an Empty One, over a prince. My brother could never forgive that."}
     - {speaker: yaw,      slot: 7, at: 6.8, text: "The Empty should have stayed empty."}
     - {speaker: whisper,  slot: 8, at: 7.0, text: "Not yet."}
   end_card:
