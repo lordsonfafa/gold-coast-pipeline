@@ -26,3 +26,5 @@ description: Turn a SANKOFA episode kit (pasted text or the series doc) into epi
 
 ## Colour grades
 A shot can carry `look: memory` (faded, mostly grey, soft vignette: flashbacks and memories) or `look: grey` (almost no colour: to match Asamando when a clip came out too colourful). Use it instead of regenerating a clip that is right except for its colours.
+
+A shot can also set `clip_volume: 0` to mute that clip's own sound, e.g. when Gemini or Flow added spoken words that would clash with the cast voices.

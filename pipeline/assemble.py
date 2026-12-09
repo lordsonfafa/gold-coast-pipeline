@@ -210,7 +210,8 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
     """
     shots: [{"n": shot number, "sec": seconds, "start": optional seconds to skip,
              "fade_out": optional seconds of fade to black at the end,
-             "look": optional colour grade from LOOKS, e.g. "memory"}] in play order
+             "look": optional colour grade from LOOKS, e.g. "memory",
+             "clip_volume": optional volume of this clip's own sound, 0 = mute}] in play order
     lines: [{"slot": position in `shots` (1-based), "at": seconds, "speaker", "text"}]
     clip_for: function shot_number -> path of the clip file
     Returns (output path, list of warnings).
@@ -222,7 +223,10 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
     for i, s in enumerate(shots):
         starts.append(t)
         seg = work / f"seg{i:02d}.mp4"
-        _segment(clip_for(s["n"]), s["sec"], width, height, fps, clip_audio_volume, seg,
+        # A shot can set its own clip_volume (0 = mute), e.g. when the video model
+        # added its own speech that would clash with our cast voices.
+        _segment(clip_for(s["n"]), s["sec"], width, height, fps,
+                 s.get("clip_volume", clip_audio_volume), seg,
                  start=s.get("start", 0.0), fade_out=s.get("fade_out", 0.0),
                  look=s.get("look"))
         segments.append(seg)
