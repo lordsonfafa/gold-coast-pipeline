@@ -13,7 +13,19 @@ from pathlib import Path
 from . import ff, voices
 
 
-def _segment(clip, sec, w, h, fps, clip_vol, out, start=0.0, fade_out=0.0):
+# Colour grades a shot can ask for with `look:` in the episode file. A grade is a filter
+# that changes the colours of every frame, the way a film colourist would in post.
+LOOKS = {
+    # memory: drain most of the colour (hue s=0.25 keeps 25% saturation), lift the
+    # blacks a little and add a soft dark edge (vignette), so a flashback reads as a
+    # faded memory without regenerating the clip.
+    "memory": "hue=s=0.25,eq=contrast=0.92:brightness=0.02,vignette=PI/5",
+    # grey: almost no colour at all, for scenes that must match Asamando's grey world.
+    "grey": "hue=s=0.08",
+}
+
+
+def _segment(clip, sec, w, h, fps, clip_vol, out, start=0.0, fade_out=0.0, look=None):
     """Resize/crop a clip to w x h, skip its first `start` seconds, force its length to `sec`,
     and give it a stereo track."""
     clip_len = ff.duration(clip) - start
@@ -23,6 +35,10 @@ def _segment(clip, sec, w, h, fps, clip_vol, out, start=0.0, fade_out=0.0):
     pad = max(0.0, sec - clip_len) + 0.1  # freeze the last frame if the clip is too short
     vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,"
           f"fps={fps},tpad=stop_mode=clone:stop_duration={pad:.2f},format=yuv420p")
+    if look:
+        if look not in LOOKS:
+            raise ValueError(f"Unknown look '{look}'. Use one of: {', '.join(LOOKS)}")
+        vf += "," + LOOKS[look]
     if fade_out:
         vf += f",fade=t=out:st={sec - fade_out:.2f}:d={fade_out}"  # fade the picture to black
     cmd = (["-ss", f"{start}"] if start else []) + ["-i", clip]
@@ -193,7 +209,8 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
           work=None, offline_voices=False, captions=True):
     """
     shots: [{"n": shot number, "sec": seconds, "start": optional seconds to skip,
-             "fade_out": optional seconds of fade to black at the end}] in play order
+             "fade_out": optional seconds of fade to black at the end,
+             "look": optional colour grade from LOOKS, e.g. "memory"}] in play order
     lines: [{"slot": position in `shots` (1-based), "at": seconds, "speaker", "text"}]
     clip_for: function shot_number -> path of the clip file
     Returns (output path, list of warnings).
@@ -206,7 +223,8 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
         starts.append(t)
         seg = work / f"seg{i:02d}.mp4"
         _segment(clip_for(s["n"]), s["sec"], width, height, fps, clip_audio_volume, seg,
-                 start=s.get("start", 0.0), fade_out=s.get("fade_out", 0.0))
+                 start=s.get("start", 0.0), fade_out=s.get("fade_out", 0.0),
+                 look=s.get("look"))
         segments.append(seg)
         t += s["sec"]
     if end_card:

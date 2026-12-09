@@ -22,3 +22,7 @@ description: Turn a SANKOFA episode kit (pasted text or the series doc) into epi
 5. Show the user a short summary (shots, total length, new characters) and explain one thing
    they could tweak themselves, then commit with a clear message.
 6. Remind them: upload clips to Drive as `epNN/shot01.mp4` … then send `/build N`.
+
+
+## Colour grades
+A shot can carry `look: memory` (faded, mostly grey, soft vignette: flashbacks and memories) or `look: grey` (almost no colour: to match Asamando when a clip came out too colourful). Use it instead of regenerating a clip that is right except for its colours.
