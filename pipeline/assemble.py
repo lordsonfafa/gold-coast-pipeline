@@ -83,17 +83,24 @@ def _end_card(text, sec, w, h, fps, font, color, out):
 
 
 def _voice_track(placed, total, work, offline):
-    """placed = [(start_seconds, speaker, text)].
-    Returns (WAV the length of the video, warnings, timings) where timings =
-    [(start, end, speaker, text)] for the captions."""
-    out = work / "voices.wav"
-    if not placed:
-        ff.run(["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={total}", out])
-        return out, [], []
-
-    inputs, chains, warnings, timings = [], [], [], []
+    """placed = [(start_seconds, speaker, text, from_clip_seconds)], where from_clip_seconds is
+    None for a line we synthesize, or the length of a line the clip already speaks itself.
+    Returns (voice WAV, ducking-key WAV, warnings, timings): timings =
+    [(start, end, speaker, text)] for the captions. The key is the voices plus a quiet
+    noise burst wherever a clip speaks, so the music dips under both kinds of dialogue."""
+    out, key = work / "voices.wav", work / "duck_key.wav"
+    silent = ["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={total}"]
+    inputs, chains, warnings, timings, bursts = [], [], [], [], []
     prev_end = 0.0
-    for i, (start, speaker, text) in enumerate(placed):
+    for i, (start, speaker, text, clip_sec) in enumerate(placed):
+        if clip_sec:
+            # Spoken inside the clip (lip-synced): keep its exact time, caption it,
+            # and remember where it is so later lines don't talk over it.
+            end = min(start + clip_sec, total)
+            timings.append((start, end, speaker, text))
+            bursts.append((start, clip_sec))
+            prev_end = max(prev_end, end)
+            continue
         wav = voices.synthesize(speaker, text, work / f"line{i:02d}.wav", offline=offline)
         length = ff.duration(wav)
         # Never let two lines talk over each other: if the previous line is still playing,
@@ -110,12 +117,26 @@ def _voice_track(placed, total, work, offline):
         prev_end = start + length
         timings.append((start, min(start + length, total), speaker, text))
         ms = int(start * 1000)
+        chains.append(f"[{len(inputs) // 2}:a]adelay={ms}|{ms}[v{len(chains)}]")
         inputs += ["-i", wav]
-        chains.append(f"[{i}:a]adelay={ms}|{ms}[v{i}]")
-    mix = "".join(f"[v{i}]" for i in range(len(placed)))
-    fc = ";".join(chains) + f";{mix}amix=inputs={len(placed)}:normalize=0,apad,atrim=0:{total}[out]"
-    ff.run(inputs + ["-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "2", out])
-    return out, warnings, timings
+    if chains:
+        mix = "".join(f"[v{i}]" for i in range(len(chains)))
+        fc = ";".join(chains) + f";{mix}amix=inputs={len(chains)}:normalize=0,apad,atrim=0:{total}[out]"
+        ff.run(inputs + ["-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "2", out])
+    else:
+        ff.run(silent + [out])
+    if bursts:
+        b_in, b_ch = ["-i", out], []
+        for j, (start, sec) in enumerate(bursts):
+            ms = int(start * 1000)
+            b_in += ["-f", "lavfi", "-i", f"anoisesrc=d={sec}:a=0.2:r=48000"]
+            b_ch.append(f"[{j + 1}:a]aformat=channel_layouts=stereo,adelay={ms}|{ms}[b{j}]")
+        mix = "[0:a]" + "".join(f"[b{j}]" for j in range(len(bursts)))
+        fc = ";".join(b_ch) + f";{mix}amix=inputs={len(bursts) + 1}:normalize=0,apad,atrim=0:{total}[k]"
+        ff.run(b_in + ["-filter_complex", fc, "-map", "[k]", "-ar", "48000", "-ac", "2", key])
+    else:
+        key = out
+    return out, key, warnings, timings
 
 
 def _wrap(text, max_chars):
@@ -243,14 +264,16 @@ def build(shots, lines, clip_for, out_path, *, width, height, fps, font, card_co
     base = work / "base.mp4"
     ff.run(["-f", "concat", "-safe", "0", "-i", concat_list, "-c", "copy", base])
 
-    placed = sorted((starts[l["slot"] - 1] + l["at"], l["speaker"], l["text"]) for l in lines)
-    voice_wav, warnings, timings = _voice_track(placed, total, work, offline_voices)
+    # from_clip lines are already spoken inside the clip (lip-synced); `sec` says how long.
+    placed = sorted((starts[l["slot"] - 1] + l["at"], l["speaker"], l["text"],
+                     (l.get("sec") or 2.5) if l.get("from_clip") else None) for l in lines)
+    voice_wav, duck_key, warnings, timings = _voice_track(placed, total, work, offline_voices)
 
     inputs = ["-i", base, "-i", voice_wav]
     mix = "[0:a][1:a]"
     n = 2
     if music:
-        inputs += ["-i", _music_track(music, music_volume, voice_wav, total, work, music_start)]
+        inputs += ["-i", _music_track(music, music_volume, duck_key, total, work, music_start)]
         mix += "[2:a]"
         n = 3
     fc = f"{mix}amix=inputs={n}:normalize=0,alimiter=limit=0.95[a]"
