@@ -26,8 +26,8 @@ shots:
   - {n: 7,  sec: 10, look: memory}  # the boys form from mist, clasp hands, dissolve (covers the oath)
   # - {n: 8,  sec: 5, look: memory}  # optional close-up of the clasped hands; remove the # if you make it
   - {n: 9,  sec: 5, look: memory}  # Kwame looks down at the grinning echo of young Yaw (cut before the background glitch at 5.2 s)
-  - {n: 10, sec: 5}   # the Sun Throne hall: Yaw holds the dark Seal (first 5 s, before his forearm runes fill the frame)
-  - {n: 11, start: 4.0, sec: 6, clip_volume: 1.0}  # the Seal stays silent; Yaw speaks to it (lip-synced)
+  # - {n: 10, sec: 5}   # dropped: shot 11 (remade) now opens the throne hall itself
+  - {n: 11, start: 0.5, sec: 7.5, clip_volume: 1.0}  # wide on the Sun Throne, push in; Yaw commands the dark Seal (lip-synced)
   - {n: 12, start: 1.0, sec: 9}   # the bird spreads gold wings and flies off down the corridor; Kwame follows
   - {n: 13, start: 0.5, sec: 9}   # grey forest: dark watchers in the trees, eyes light up at ~4.6 s
   - {n: 14, start: 11.0, sec: 6, clip_volume: 1.0}   # "Who's there?" (20 s extended clip, second half)
@@ -49,7 +49,7 @@ lines:
   - {speaker: narrator, shot: 5,  at: 1.0, text: "Everything I knew was here, grey and silent, like a memory of a city. Even the ash fell upward."}
   - {speaker: kwame,    shot: 6,  at: 3.0, text: "This is where he left me."}
   - {speaker: kwame,    shot: 9,  at: 1.5, text: "He swore it first. I believed him."}
-  - {speaker: yaw,      shot: 11, at: 0.7, sec: 4.5, from_clip: true, text: "Awaken. Show me your true power."}
+  - {speaker: yaw,      shot: 11, at: 4.5, sec: 2.7, from_clip: true, text: "Awaken. Show me your true power."}
   - {speaker: narrator, shot: 12, at: 0.5, text: "The gold bird from my last breath was still with me. It flew east, and I followed."}
   - {speaker: whisper,  shot: 13, at: 4.3, text: "An Empty One... here?"}
   - {speaker: kwame,    shot: 14, at: 2.8, sec: 1.2, from_clip: true, text: "Who's there?"}
@@ -73,7 +73,7 @@ short:
     - {n: 17, start: 1.0, sec: 0.8}   # flash-forward hook: Boakye walks out of the ranks
     - {n: 1,  sec: 5}
     - {n: 4,  sec: 6}
-    - {n: 11, start: 4.5, sec: 5, clip_volume: 1.0}
+    - {n: 11, start: 3.0, sec: 5, clip_volume: 1.0}
     - {n: 13, sec: 5}
     - {n: 15, start: 2.1, sec: 6}
     - {n: 17, start: 3.8, sec: 6, clip_volume: 1.0}
@@ -83,7 +83,7 @@ short:
   lines:
     - {speaker: narrator, slot: 2,  at: 0.5, text: "I died on a cold stone floor. Then I opened my eyes."}
     - {speaker: narrator, slot: 3,  at: 0.5, text: "Asamando. The land of the dead."}
-    - {speaker: yaw,      slot: 4,  at: 0.2, sec: 4.5, from_clip: true, text: "Awaken. Show me your true power."}
+    - {speaker: yaw,      slot: 4,  at: 2.0, sec: 2.7, from_clip: true, text: "Awaken. Show me your true power."}
     - {speaker: whisper,  slot: 5,  at: 1.5, text: "An Empty One... here?"}
     - {speaker: narrator, slot: 6,  at: 1.0, text: "Not ghosts. Soldiers. Thousands of them."}
     - {speaker: boakye,   slot: 7,  at: 1.1, sec: 4.2, from_clip: true, text: "Not yet, I told you. And still you came."}
