@@ -40,7 +40,7 @@ shots:
   - {n: 21, start: 0.5, sec: 9, clip_volume: 1.0}     # the Sun Seal forms above his palm; Boakye's voice off-screen
   - {n: 22, start: 0.5, sec: 8, clip_volume: 1.0}     # tracking along the ranks; Boakye's voice off-screen
   - {n: 23, start: 1.5, sec: 8, clip_volume: 1.0}     # Boakye's hand breaks into smoke and re-forms, then he speaks
-  - {n: 24, sec: 10, fade_out: 1.5, clip_volume: 1.0} # the offer; Kwame reaches toward the Sankofa symbol; fade to black
+  - {n: 24, sec: 10, fade_out: 0.7, clip_volume: 1.0} # the offer; Kwame reaches toward the Sankofa symbol; fade to black
 
 lines:
   - {speaker: narrator, shot: 0,  at: 1.0, text: "I died on a cold stone floor, with my brother's lightning in my back."}
@@ -68,31 +68,37 @@ end_card:
   sec: 3
 
 short:
-  music_start: 78   # start the theme at its intense part (1:18) so the Short hits hard
+  # Built like a trailer: a hook, the hero waking, the villain, the mystery, the army, then
+  # Boakye's offer as the climax. Only the dialogue shots keep their clip sound (clip_volume 1);
+  # every other shot is muted (clip_volume 0) so stray Gemini sounds can't talk over the voices.
+  music_start: 78   # start the theme at its intense part (1:18) so the trailer hits hard
   shots:
-    - {n: 17, start: 1.0, sec: 0.8}   # flash-forward hook: Boakye walks out of the ranks
-    - {n: 1,  sec: 5}
-    - {n: 4,  sec: 6}
-    - {n: 11, start: 3.0, sec: 5, clip_volume: 1.0}
-    - {n: 13, sec: 5}
-    - {n: 15, start: 2.1, sec: 6}
-    - {n: 17, start: 3.8, sec: 6, clip_volume: 1.0}
-    - {n: 20, start: 3.5, sec: 5, clip_volume: 1.0}
-    - {n: 21, sec: 5, clip_volume: 1.0}
-    - {n: 24, sec: 9, fade_out: 1.0, clip_volume: 1.0}  # fade as Kwame's hand reaches toward the Sankofa symbol
+    - {n: 17, start: 1.0, sec: 0.8, clip_volume: 0}    # 1  hook: a flash of Boakye walking out of the ranks
+    - {n: 1,  sec: 5, clip_volume: 0}                  # 2  Kwame's eyes open
+    - {n: 4,  sec: 4.5, clip_volume: 0}                # 3  the grey city
+    - {n: 11, start: 3.0, sec: 5, clip_volume: 1.0}    # 4  the villain: Yaw and the dead Seal
+    - {n: 13, start: 1.5, sec: 4, clip_volume: 0}      # 5  watchers in the trees, eyes light up
+    - {n: 14, start: 13.0, sec: 2.5, clip_volume: 1.0} # 6  "Who's there?"
+    - {n: 15, start: 2.1, sec: 4.5, clip_volume: 0}    # 7  reveal: the army at the star gate
+    - {n: 17, start: 3.8, sec: 5.6, clip_volume: 1.0}  # 8  Boakye speaks
+    - {n: 20, start: 3.5, sec: 5.3, clip_volume: 1.0}  # 9  no Sumsum
+    - {n: 21, start: 0.5, sec: 4.3, clip_volume: 1.0}  # 10 the Seal wakes
+    - {n: 22, start: 0.5, sec: 2, clip_volume: 0}      # 11 quick cut along the ranks (before his voice starts)
+    - {n: 24, sec: 10, fade_out: 0.6, clip_volume: 1.0} # 12 the offer, heard in full (he finishes at 9.25 s)
   lines:
-    - {speaker: narrator, slot: 2,  at: 0.5, text: "I died on a cold stone floor. Then I opened my eyes."}
-    - {speaker: narrator, slot: 3,  at: 0.5, text: "Asamando. The land of the dead."}
+    - {speaker: narrator, slot: 2,  at: 0.3, text: "I died on a cold stone floor. Then I opened my eyes."}
+    - {speaker: narrator, slot: 3,  at: 0.3, text: "Asamando. The land of the dead."}
     - {speaker: yaw,      slot: 4,  at: 2.0, sec: 2.7, from_clip: true, text: "Awaken. Show me your true power."}
-    - {speaker: whisper,  slot: 5,  at: 1.5, text: "An Empty One... here?"}
-    - {speaker: narrator, slot: 6,  at: 1.0, text: "Not ghosts. Soldiers. Thousands of them."}
-    - {speaker: boakye,   slot: 7,  at: 1.1, sec: 4.2, from_clip: true, text: "Not yet, I told you. And still you came."}
-    - {speaker: boakye,   slot: 8,  at: 1.4, sec: 3.6, from_clip: true, text: "No Sumsum. Not a single spark."}
-    - {speaker: boakye,   slot: 9,  at: 1.6, sec: 2.8, from_clip: true, text: "Yet the Seal of the Star woke in your hands."}
-    - {speaker: boakye,   slot: 10, at: 1.6, sec: 7.0, from_clip: true, text: "But a man not yet dead can carry us. Bind us, Kwame Adusei, and we walk out of Asamando together."}
+    - {speaker: whisper,  slot: 5,  at: 0.8, text: "An Empty One... here?"}
+    - {speaker: kwame,    slot: 6,  at: 0.8, sec: 1.2, from_clip: true, text: "Who's there?"}
+    - {speaker: narrator, slot: 7,  at: 0.4, text: "Not ghosts. Soldiers. Thousands of them."}
+    - {speaker: boakye,   slot: 8,  at: 1.1, sec: 4.2, from_clip: true, text: "Not yet, I told you. And still you came."}
+    - {speaker: boakye,   slot: 9,  at: 1.4, sec: 3.6, from_clip: true, text: "No Sumsum. Not a single spark."}
+    - {speaker: boakye,   slot: 10, at: 1.1, sec: 2.8, from_clip: true, text: "Yet the Seal of the Star woke in your hands."}
+    - {speaker: boakye,   slot: 12, at: 1.6, sec: 7.6, from_clip: true, text: "But a man not yet dead can carry us. Bind us, Kwame Adusei, and we walk out of Asamando together."}
   end_card:
-    text: "Full episode on YouTube\n@GoldCoastLegends"
-    sec: 2.5
+    text: "SANKOFA · Episode 2: Asamando\nFull episode on YouTube"
+    sec: 3
 
 youtube:
   title: "SANKOFA Ep. 2 — Asamando | African Dark Fantasy AI Series"

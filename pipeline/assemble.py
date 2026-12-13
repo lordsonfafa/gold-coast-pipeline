@@ -111,6 +111,13 @@ def _voice_track(placed, total, work, offline):
                 warnings.append(f"Line {i + 1} ({speaker}) was pushed {shift:.1f}s later so it doesn't "
                                 f"overlap the previous line: \"{text[:40]}...\"")
             start = prev_end + 0.3
+        # A voice-over line can't move a line spoken inside a clip, so check it doesn't run into one.
+        for c_start, c_spk, _, c_sec in placed:
+            if c_sec and c_start > start and start + length > c_start:
+                warnings.append(f"Line {i + 1} ({speaker}) runs {start + length - c_start:.1f}s into "
+                                f"{c_spk}'s spoken line at {c_start:.1f}s: \"{text[:40]}...\" "
+                                "Start it earlier, shorten it, or give its shot more time.")
+                break
         if start + length > total:
             warnings.append(f"Line {i + 1} ({speaker}) runs {start + length - total:.1f}s past the end "
                             f"of the video: \"{text[:40]}...\"")
