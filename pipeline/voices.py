@@ -36,6 +36,7 @@ def _gemini_pcm(text, voice, style, model, api_key):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
         },
     }
+    empty = [0]                       # answers that came back without audio
     for attempt in range(8):
         wait = _last_call[0] + MIN_GAP - time.time()   # pace requests to stay under the per-minute limit
         if wait > 0:
@@ -43,8 +44,20 @@ def _gemini_pcm(text, voice, style, model, api_key):
         _last_call[0] = time.time()
         r = requests.post(TTS_URL.format(model=model), params={"key": api_key}, json=body, timeout=120)
         if r.status_code == 200:
-            data = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-            return base64.b64decode(data)
+            cand = (r.json().get("candidates") or [{}])[0]
+            parts = cand.get("content", {}).get("parts", [])
+            audio = next((p["inlineData"]["data"] for p in parts if "inlineData" in p), None)
+            if audio:
+                return base64.b64decode(audio)
+            # The TTS model sometimes answers with no audio (finishReason OTHER), mostly on very
+            # short lines. It is random, so asking again usually works.
+            reason = cand.get("finishReason", "unknown")
+            print(f"  voice API returned no audio (finishReason {reason}), retrying...")
+            empty[0] += 1
+            if empty[0] >= 4:
+                raise RuntimeError(f"Gemini TTS returned no audio 4 times for: {text[:60]!r} "
+                                   f"(finishReason {reason}). Try rewording the line slightly.")
+            continue
         if r.status_code in (429, 500, 503):
             # Rate limited or busy: wait as long as Google asks (or 30 s), then try again.
             m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
