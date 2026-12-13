@@ -75,23 +75,23 @@ short:
   shots:
     - {n: 17, start: 1.0, sec: 0.8, clip_volume: 0}    # 1  hook: a flash of Boakye walking out of the ranks
     - {n: 1,  sec: 5, clip_volume: 0}                  # 2  Kwame's eyes open
-    - {n: 4,  sec: 4.5, clip_volume: 0}                # 3  the grey city
+    - {n: 4,  sec: 5, clip_volume: 0}                  # 3  the grey city
     - {n: 11, start: 3.0, sec: 5, clip_volume: 1.0}    # 4  the villain: Yaw and the dead Seal
     - {n: 13, start: 1.5, sec: 4, clip_volume: 0}      # 5  watchers in the trees, eyes light up
     - {n: 14, start: 13.0, sec: 2.5, clip_volume: 1.0} # 6  "Who's there?"
-    - {n: 15, start: 2.1, sec: 4.5, clip_volume: 0}    # 7  reveal: the army at the star gate
+    - {n: 15, start: 2.1, sec: 5, clip_volume: 0}      # 7  reveal: the army at the star gate
     - {n: 17, start: 3.8, sec: 5.6, clip_volume: 1.0}  # 8  Boakye speaks
     - {n: 20, start: 3.5, sec: 5.3, clip_volume: 1.0}  # 9  no Sumsum
     - {n: 21, start: 0.5, sec: 4.3, clip_volume: 1.0}  # 10 the Seal wakes
     - {n: 22, start: 0.5, sec: 2, clip_volume: 0}      # 11 quick cut along the ranks (before his voice starts)
     - {n: 24, sec: 10, fade_out: 0.6, clip_volume: 1.0} # 12 the offer, heard in full (he finishes at 9.25 s)
   lines:
-    - {speaker: narrator, slot: 2,  at: 0.3, text: "I died on a cold stone floor. Then I opened my eyes."}
-    - {speaker: narrator, slot: 3,  at: 0.3, text: "Asamando. The land of the dead."}
+    - {speaker: narrator, slot: 2,  at: 0.5, text: "I died on a cold stone floor."}   # one sentence per shot: the narrator speaks slowly
+    - {speaker: narrator, slot: 3,  at: 0.5, text: "Asamando. The land of the dead."}
     - {speaker: yaw,      slot: 4,  at: 2.0, sec: 2.7, from_clip: true, text: "Awaken. Show me your true power."}
     - {speaker: whisper,  slot: 5,  at: 0.8, text: "An Empty One... here?"}
     - {speaker: kwame,    slot: 6,  at: 0.8, sec: 1.2, from_clip: true, text: "Who's there?"}
-    - {speaker: narrator, slot: 7,  at: 0.4, text: "Not ghosts. Soldiers. Thousands of them."}
+    - {speaker: narrator, slot: 7,  at: 0.3, text: "Not ghosts. Soldiers. Thousands of them."}
     - {speaker: boakye,   slot: 8,  at: 1.1, sec: 4.2, from_clip: true, text: "Not yet, I told you. And still you came."}
     - {speaker: boakye,   slot: 9,  at: 1.4, sec: 3.6, from_clip: true, text: "No Sumsum. Not a single spark."}
     - {speaker: boakye,   slot: 10, at: 1.1, sec: 2.8, from_clip: true, text: "Yet the Seal of the Star woke in your hands."}
