@@ -42,7 +42,13 @@ def _gemini_pcm(text, voice, style, model, api_key):
         if wait > 0:
             time.sleep(wait)
         _last_call[0] = time.time()
-        r = requests.post(TTS_URL.format(model=model), params={"key": api_key}, json=body, timeout=120)
+        try:
+            r = requests.post(TTS_URL.format(model=model), params={"key": api_key}, json=body, timeout=120)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            # A dropped connection is usually a brief network blip: wait and ask again.
+            print(f"  voice API connection problem ({type(e).__name__}), retrying in 15s...")
+            time.sleep(15)
+            continue
         if r.status_code == 200:
             cand = (r.json().get("candidates") or [{}])[0]
             parts = cand.get("content", {}).get("parts", [])
