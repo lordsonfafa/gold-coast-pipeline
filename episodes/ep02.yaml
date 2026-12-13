@@ -1,0 +1,107 @@
+# SANKOFA Episode 2 — Asamando (shots numbered 0–24, about 3 minutes)
+# Clips live in Google Drive:  <root folder>/ep02/shot00.mp4 ... shot24.mp4
+# Music lives in:              <root folder>/music/<file>
+# Shots play in the order listed here, so shot 0 opens the episode.
+
+id: ep02
+series: SANKOFA
+number: 2
+title: Asamando
+
+music:
+  file: sankofa_theme.mp3   # the series theme, shared by every episode (Drive "music" folder)
+  volume: 0.25
+
+clip_audio_volume: 0.5      # sound effects Flow generated inside each clip (0 = mute)
+
+shots:
+  - {n: 0,  sec: 6}   # high wide: Kwame alone on the ash plain, city behind (cut before his body morphs at 6.2 s)
+  - {n: 1,  sec: 5.5} # Kwame's eyes open (ends before the extreme close-up)
+  - {n: 2,  start: 3.8, sec: 2.7}  # pushes himself up (skips the repeat of shot 0)
+  - {n: 2,  start: 7.0, sec: 3.0}  # jump cut: sitting, looking around (skips the morph at 6.6 s)
+  - {n: 3,  start: 11.5, sec: 8}  # touches his chest, stares at his open palm (20 s extended clip, second half)
+  - {n: 4,  sec: 8}   # walks toward the grey mirror city, motionless sun
+  - {n: 5,  sec: 8}   # walks the grey street, ash drifting
+  - {n: 6,  sec: 8}   # grey corridor, gold Sankofa bird on the floor
+  - {n: 7,  sec: 10, look: memory}  # the boys form from mist, clasp hands, dissolve (covers the oath)
+  # - {n: 8,  sec: 5, look: memory}  # optional close-up of the clasped hands; remove the # if you make it
+  - {n: 9,  sec: 5, look: memory}  # Kwame looks down at the grinning echo of young Yaw (cut before the background glitch at 5.2 s)
+  - {n: 10, sec: 5}   # the Sun Throne hall: Yaw holds the dark Seal (first 5 s, before his forearm runes fill the frame)
+  - {n: 11, start: 4.0, sec: 6, clip_volume: 1.0}  # the Seal stays silent; Yaw speaks to it (lip-synced)
+  - {n: 12, start: 1.0, sec: 9}   # the bird spreads gold wings and flies off down the corridor; Kwame follows
+  - {n: 13, start: 0.5, sec: 9}   # grey forest: dark watchers in the trees, eyes light up at ~4.6 s
+  - {n: 14, start: 11.0, sec: 6, clip_volume: 1.0}   # "Who's there?" (20 s extended clip, second half)
+  - {n: 15, start: 2.1, sec: 7.9}  # reveal: the spirit host at the star gate; the gold bird lands on the gate
+  # - {n: 16, sec: 6}   # the ranks part: skipped, shot 15 already ends on the open path to the gate
+  - {n: 17, start: 0.5, sec: 9.5, clip_volume: 1.0}   # Boakye walks out and speaks
+  - {n: 18, start: 3.5, sec: 5.5, clip_volume: 1.0}   # Kwame looks up at Boakye and speaks
+  - {n: 19, start: 0.8, sec: 8, clip_volume: 1.0}     # Boakye names himself
+  - {n: 20, start: 1.5, sec: 7.5, clip_volume: 1.0}   # rune ring: no Sumsum
+  - {n: 21, start: 0.5, sec: 9, clip_volume: 1.0}     # the Sun Seal forms above his palm; Boakye's voice off-screen
+  - {n: 22, start: 0.5, sec: 8, clip_volume: 1.0}     # tracking along the ranks; Boakye's voice off-screen
+  - {n: 23, start: 1.5, sec: 8, clip_volume: 1.0}     # Boakye's hand breaks into smoke and re-forms, then he speaks
+  - {n: 24, sec: 10, fade_out: 1.5, clip_volume: 1.0} # the offer; Kwame reaches toward the Sankofa symbol; fade to black
+
+lines:
+  - {speaker: narrator, shot: 0,  at: 1.0, text: "I died on a cold stone floor, with my brother's lightning in my back."}
+  - {speaker: narrator, shot: 1,  at: 3.0, text: "Then I opened my eyes, and the world had lost its colors."}
+  - {speaker: narrator, shot: 4,  at: 1.0, text: "Asamando. The land of the dead. In the palace kitchens, the old women only ever whispered its name."}
+  - {speaker: narrator, shot: 5,  at: 1.0, text: "Everything I knew was here, grey and silent, like a memory of a city. Even the ash fell upward."}
+  - {speaker: kwame,    shot: 6,  at: 3.0, text: "This is where he left me."}
+  - {speaker: kwame,    shot: 9,  at: 1.5, text: "He swore it first. I believed him."}
+  - {speaker: yaw,      shot: 11, at: 0.7, sec: 4.5, from_clip: true, text: "Awaken. Show me your true power."}
+  - {speaker: narrator, shot: 12, at: 0.5, text: "The gold bird from my last breath was still with me. It flew east, and I followed."}
+  - {speaker: whisper,  shot: 13, at: 4.3, text: "An Empty One... here?"}
+  - {speaker: kwame,    shot: 14, at: 2.8, sec: 1.2, from_clip: true, text: "Who's there?"}
+  - {speaker: narrator, shot: 15, at: 2.0, text: "Not ghosts. Soldiers. Thousands of them, guarding a kingdom no map remembers."}
+  - {speaker: boakye,   shot: 17, at: 4.4, sec: 4.2, from_clip: true, text: "Not yet, I told you. And still you came."}
+  - {speaker: kwame,    shot: 18, at: 2.0, sec: 2.9, from_clip: true, text: "That was your voice. Who are you?"}
+  - {speaker: boakye,   shot: 19, at: 0.6, sec: 6.0, from_clip: true, text: "Nana Boakye, General of Nsoromma. Or what remains of him."}
+  - {speaker: boakye,   shot: 20, at: 3.4, sec: 3.6, from_clip: true, text: "No Sumsum. Not a single spark."}
+  - {speaker: boakye,   shot: 21, at: 1.1, sec: 7.8, from_clip: true, text: "Yet the Seal of the Star woke in your hands. For three hundred years, it chose no one."}
+  - {speaker: boakye,   shot: 22, at: 2.2, sec: 4.8, from_clip: true, text: "Your heart still beats, faintly, in the world above."}
+  - {speaker: boakye,   shot: 23, at: 4.8, sec: 2.2, from_clip: true, text: "The dead cannot cross back alone."}
+  - {speaker: boakye,   shot: 24, at: 1.6, sec: 7.5, from_clip: true, text: "But a man not yet dead can carry us. Bind us, Kwame Adusei, and we walk out of Asamando together."}
+
+end_card:
+  text: "SANKOFA — Episode 3: The Pact"
+  sec: 3
+
+short:
+  music_start: 78   # start the theme at its intense part (1:18) so the Short hits hard
+  shots:
+    - {n: 17, start: 1.0, sec: 0.8}   # flash-forward hook: Boakye walks out of the ranks
+    - {n: 1,  sec: 5}
+    - {n: 4,  sec: 6}
+    - {n: 11, start: 4.5, sec: 5, clip_volume: 1.0}
+    - {n: 13, sec: 5}
+    - {n: 15, start: 2.1, sec: 6}
+    - {n: 17, start: 3.8, sec: 6, clip_volume: 1.0}
+    - {n: 20, start: 3.5, sec: 5, clip_volume: 1.0}
+    - {n: 21, sec: 5, clip_volume: 1.0}
+    - {n: 24, sec: 9, fade_out: 1.0, clip_volume: 1.0}  # fade as Kwame's hand reaches toward the Sankofa symbol
+  lines:
+    - {speaker: narrator, slot: 2,  at: 0.5, text: "I died on a cold stone floor. Then I opened my eyes."}
+    - {speaker: narrator, slot: 3,  at: 0.5, text: "Asamando. The land of the dead."}
+    - {speaker: yaw,      slot: 4,  at: 0.2, sec: 4.5, from_clip: true, text: "Awaken. Show me your true power."}
+    - {speaker: whisper,  slot: 5,  at: 1.5, text: "An Empty One... here?"}
+    - {speaker: narrator, slot: 6,  at: 1.0, text: "Not ghosts. Soldiers. Thousands of them."}
+    - {speaker: boakye,   slot: 7,  at: 1.1, sec: 4.2, from_clip: true, text: "Not yet, I told you. And still you came."}
+    - {speaker: boakye,   slot: 8,  at: 1.4, sec: 3.6, from_clip: true, text: "No Sumsum. Not a single spark."}
+    - {speaker: boakye,   slot: 9,  at: 1.6, sec: 2.8, from_clip: true, text: "Yet the Seal of the Star woke in your hands."}
+    - {speaker: boakye,   slot: 10, at: 1.6, sec: 7.0, from_clip: true, text: "But a man not yet dead can carry us. Bind us, Kwame Adusei, and we walk out of Asamando together."}
+  end_card:
+    text: "Full episode on YouTube\n@GoldCoastLegends"
+    sec: 2.5
+
+youtube:
+  title: "SANKOFA Ep. 2 — Asamando | African Dark Fantasy AI Series"
+  short_title: "He woke up in the land of the dead. #shorts"
+  description: |
+    Kwame died on a palace floor, betrayed by the prince he called his brother. Now he wakes in Asamando, the grey land of the dead, where ash falls upward and the sun never moves.
+
+    Something has been waiting for him there: a silent army that has stood guard for three hundred years, and a general who already knows his name. In the world above, the prince who betrayed him learns the stolen Seal will not wake for him.
+
+    SANKOFA is an original dark fantasy series inspired by Akan mythology, made with AI tools. New episode every week. Watch Episode 1, The Empty One, first.
+  tags: [african fantasy, ghana, akan mythology, ai animation, ai movie, dark fantasy, land of the dead, spirit army, necromancer, revenge story, light novel, webnovel, adinkra, sankofa]
+  pinned_comment: "Would you make a pact with an army of the dead? Episode 3 drops next week."
